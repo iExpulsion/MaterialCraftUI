@@ -268,3 +268,29 @@ MOCK.check("uncolored header", colored.rows[1].headerText.color[1] == S.colors.h
 	and not colored.rows[1].headerRule.shown)
 -- a table without headerColor makes no rules
 MOCK.check("no rules without the option", sticky.rows[1].headerRule == nil)
+
+-- A column marked check shows a checkbox on each row checked() gives a state for, none where it gives nil, and none
+-- on group headers or past the items; clicking one reports its item and column, and hiding the column hides them.
+local toggled = {}
+local boxed = S.Table.New(UIParent, nil, 300, 140, {
+	columns = { { key = "n", label = "Name", width = 100 },
+		{ key = "ask", label = "Ask", width = 40, check = true, checkTooltip = "Ask them." } },
+	cell = function(item) return item.n end,
+	header = function(item) return item.head end,
+	checked = function(item) return item.ask end,
+	onCheck = function(item, key) toggled[#toggled + 1] = item.n .. ":" .. key end,
+})
+boxed:SetItems({ { head = "Group" }, { n = "On", ask = true }, { n = "Off", ask = false }, { n = "None" } })
+local box2, box3 = boxed.rows[2].checks[2], boxed.rows[3].checks[2]
+MOCK.check("checkbox states", box2.shown and box2.on and box3.shown and not box3.on)
+MOCK.check("no box where checked is nil, on headers or empty rows", not boxed.rows[4].checks[2].shown
+	and not boxed.rows[1].checks[2].shown and not boxed.rows[5].checks[2].shown)
+MOCK.check("check column has no text", boxed.rows[2].cells[2].text == "" and boxed.rows[2].cells[1].text == "On")
+MOCK.check("box sits in its column", box2.point[1] == "LEFT" and box2.point[4] == boxed.columns[2].x + 6
+	and box2.tooltipText == "Ask them.")
+box3.scripts.OnClick(box3)
+MOCK.check("click reports item and column", toggled[1] == "Off:ask")
+boxed:SetColumnShown("ask", false)
+MOCK.check("hidden column hides its boxes", not box2.shown)
+boxed:SetColumnShown("ask", true)
+MOCK.check("shown again", box2.shown)

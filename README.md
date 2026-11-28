@@ -397,8 +397,12 @@ stack:Layout()
 `S.Table.New(parent, name, width, height, opts)` is a virtual table: a fixed pool of rows drawn over any number of
 items, in an `S.Well`, with sortable column headers, a thin scroll bar and the mouse wheel. Its frame is `.frame`.
 
-- `opts.columns`: `{ { key, label, width, justify, sortable, defaultDesc, tooltip, stretch } }`. Each column is at
-  least as wide as its header needs, and the one marked `stretch` (else the first, usually the primary one) takes the rest.
+- `opts.columns`: `{ { key, label, width, justify, sortable, defaultDesc, tooltip, stretch, check, checkTooltip } }`.
+  Each column is at least as wide as its header needs, and the one marked `stretch` (else the first, usually the
+  primary one) takes the rest.
+- A column marked `check` holds a checkbox per row instead of text: `opts.checked(item, key)` returns true or false
+  for its state (nil leaves that row without one), `opts.onCheck(item, key)` hears a click (flip your data and call
+  `Redraw`), and the column's `checkTooltip` shows when a box is hovered.
 - `opts.cell(item, key)` returns a cell's text and color. `opts.rowH` sets the row height (20), and `opts.icons`
   with `opts.icon(item)` puts an icon in the first column.
 - `opts.tooltip(tooltip, item)`, `opts.onClick(item, button, row)` (`row` is the clicked row, to open an
