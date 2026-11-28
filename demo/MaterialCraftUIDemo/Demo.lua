@@ -116,7 +116,7 @@ local LENGTHS = {
 local DIALOG_W = 360
 
 local state = { theme = 1, page = "Buttons", size = 2, priorities = { "Interrupt", "Defensive Cooldown", "Burst",
-	"Filler" }, hidden = {}, slots = {}, length = 2 }
+	"Filler" }, hidden = {}, wanted = {}, slots = {}, length = 2 }
 local window
 local PAGE = {}
 -- pieces the pages built, for the tests
@@ -566,7 +566,8 @@ end
 
 function PAGE.Items(page)
 	local top = heading(page, "Items", "An S.Table: sortable columns, a thin scroll bar and the mouse wheel. Rows show "
-		.. "hover and selection, the search box filters by name, and right-clicking a row opens its menu.")
+		.. "hover and selection, the search box filters by name, the Want column holds checkboxes, and right-clicking a "
+		.. "row opens its menu.")
 
 	local search = S.Input(page, nil, 220, "Search Items", 40)
 	search:SetPoint("TOPLEFT", top, "BOTTOMLEFT", 0, -14)
@@ -602,11 +603,18 @@ function PAGE.Items(page)
 			{ key = "name", label = "Name", width = 220, stretch = true },
 			{ key = "slot", label = "Slot", width = 120 },
 			{ key = "level", label = "Level", width = 64, defaultDesc = true },
+			{ key = "want", label = "Want", width = 60, sortable = false, check = true,
+				checkTooltip = "Marks the item as wanted." },
 		},
 		cell = function(item, key)
 			if key == "name" then return item[1], S.QualityColor(item[2]) end
 			if key == "slot" then return item[3], S.colors.muted end
 			return tostring(item[4]), S.colors.muted
+		end,
+		checked = function(item) return state.wanted[item] == true end,
+		onCheck = function(item)
+			state.wanted[item] = not state.wanted[item] or nil
+			list:Redraw()
 		end,
 		tooltip = function(tt, item)
 			tt:SetText(S.Hex(S.QualityColor(item[2]), item[1]))

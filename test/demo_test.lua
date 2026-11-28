@@ -1,6 +1,6 @@
 -- The demo addon: it loads on the kit, opens with /mcui, builds every page, and rebuilds itself for each theme,
 -- the Cognac, Classic and Material Glass skins included; and the Layout page's tabs, reorder list and pickers, the
--- Text page's dialog that grows with its text, and the Items table's right-click menu, work.
+-- Text page's dialog that grows with its text, and the Items table's right-click menu and checkboxes, work.
 local S = NS.Style
 LOAD("Skins/Cognac/Atlas.lua")
 LOAD("Skins/Cognac/Skin.lua")
@@ -77,6 +77,13 @@ options[4].action()
 MOCK.check("hide item", #list.items == 28 and list.items[1] ~= topItem and not parts.rowMenu(list.items[1])[3].disabled)
 parts.rowMenu(list.items[1])[3].action()
 MOCK.check("show hidden", #list.items == 29 and list.items[1] == topItem)
+-- The Want column's box on each row ticks the item and unticks it again.
+local want = list.rows[1].checks[4]
+MOCK.check("want box shown unticked", want.shown and not want.on)
+want.scripts.OnClick(want)
+MOCK.check("want box ticks", want.on and NS.Demo.state.wanted[topItem])
+want.scripts.OnClick(want)
+MOCK.check("want box unticks", not want.on and NS.Demo.state.wanted[topItem] == nil)
 
 -- The Text page's dialog: longer text wraps to more lines, pushing the buttons down and growing the dialog; shorter
 -- text shrinks it again. The mock wraps every 60 characters to a line 14 tall.
