@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.0
+
+- **Table Checkboxes:** an `S.Table` column marked `check` holds a checkbox on each row: `opts.checked(item, key)`
+  gives its state (nil for no box on that row), `opts.onCheck(item, key)` hears a click, and `checkTooltip` shows on
+  hover. The demo's Items table has one in its Want column.
+
 ## 1.9.0
 
 - **Dropdown Headings:** a dropdown option `{ heading = "On You" }` is a section label over the options after it:
