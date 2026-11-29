@@ -102,6 +102,9 @@ local function Stub()
 				self.thumb = self.thumb or Stub()
 				self.thumb.texture = tex
 			else
+				-- the thumb it replaces is gone, named one included: a template's ScrollFrame_OnScrollRangeChanged
+				-- then errors on _G["<bar>ThumbTexture"]
+				if self.thumb and self.thumb.globalName then _G[self.thumb.globalName] = nil end
 				self.thumb = tex
 			end
 		end
@@ -135,7 +138,11 @@ CreateFrame = function(_, name, parent)
 	if name then
 		_G[name] = f
 		_G[name .. "Text"] = Stub()
-		_G[name .. "ScrollBar"] = Stub()
+		local bar = Stub()
+		_G[name .. "ScrollBar"] = bar
+		bar.thumb = Stub()
+		bar.thumb.globalName = name .. "ScrollBarThumbTexture"
+		_G[bar.thumb.globalName] = bar.thumb
 		_G[name .. "ScrollBarScrollUpButton"] = Stub()
 		_G[name .. "ScrollBarScrollDownButton"] = Stub()
 	end

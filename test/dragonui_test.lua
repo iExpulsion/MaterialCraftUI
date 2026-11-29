@@ -95,6 +95,12 @@ local menuF = CreateFrame("Frame")
 menuF:SetSize(160, 80)
 S.Frame(menuF, "menu")
 MOCK.check("menu art", menuF.dragonRing == nil and menuF.rock == nil)
+-- Menu rows sit 10 in, as DragonUI's own menus do, so their hover stays inside the art's border.
+local dd0 = S.Dropdown(parent, 140, function() end)
+dd0:SetOptions({ { value = 1, text = "Tank" }, { value = 2, text = "Healer" } })
+local firstItem = dd0.items[1]
+MOCK.check("menu rows inside the art", S.metrics.menuInset == 10 and firstItem.point[4] == 10
+	and firstItem.point[5] == -10 and dd0.menu:GetHeight() == 2 * S.CONTROL_H + 20)
 
 -- A button is the red button, its caps scaled to its height and cut down evenly when it's narrow.
 local b = S.Button(parent, "Go", "secondary", 120)
@@ -154,6 +160,9 @@ local scroll = CreateFrame("ScrollFrame", "DragonUITestScroll", parent)
 local sb = S.ScrollBar(scroll, "DragonUITestScroll")
 MOCK.check("scroll bar", shows(sb.track[1], "minimal-scrollbar-track-top") and shows(sb.thumbParts[2], "minimal-scrollbar-small-thumb-middle")
 	and sb.thumbParts[1].height == 6)
+-- The template's named thumb stays the thumb: the stock scroll handler looks it up by name on every range change.
+MOCK.check("named thumb kept", _G.DragonUITestScrollScrollBarThumbTexture ~= nil
+	and sb:GetThumbTexture() == _G.DragonUITestScrollScrollBarThumbTexture)
 sb.scripts.OnEnter(sb)
 MOCK.check("scroll thumb lit", shows(sb.thumbParts[1], "minimal-scrollbar-small-thumb-top-over"))
 sb.scripts.OnLeave(sb)
