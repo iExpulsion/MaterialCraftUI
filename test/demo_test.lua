@@ -1,5 +1,5 @@
 -- The demo addon: it loads on the kit, opens with /mcui, builds every page, and rebuilds itself for each theme,
--- the Cognac, Classic and Material Glass skins included; and the Layout page's tabs, reorder list and pickers, the
+-- the Cognac, Classic, Material Glass and DragonUI skins and the example skin pack's included; and the Layout page's tabs, reorder list and pickers, the
 -- Text page's dialog that grows with its text, and the Items table's right-click menu and checkboxes, work.
 local S = NS.Style
 LOAD("Skins/Cognac/Atlas.lua")
@@ -11,6 +11,14 @@ DragonUI = { _dir = "Interface\\AddOns\\DragonUI\\Textures\\", ForeverAtlas = se
 	return { "Interface\\AddOns\\DragonUI\\Textures\\ForeverUI\\sheet", 20, 20, 0, 1, 0, 1 }
 end }) }
 LOAD("Skins/DragonUI/Skin.lua")
+-- the example skin pack installed, which the demo loads and lists after its own themes
+MOCK.addons = { { name = "MaterialCraftUISkinPack", enabled = true, loadOnDemand = true,
+	meta = { ["X-MaterialCraftUI-Skins"] = "1" }, load = function()
+		local pack = io.open(ROOT .. "/examples/MaterialCraftUISkinPack/Skins.lua", "r")
+		local packSrc = pack:read("*a")
+		pack:close()
+		assert(loadstring(packSrc, "Skins.lua"))("MaterialCraftUISkinPack", {})
+	end } }
 
 local file = io.open(ROOT .. "/demo/MaterialCraftUIDemo/Demo.lua", "r")
 local src = file:read("*a")
@@ -53,6 +61,11 @@ MOCK.check("glass rebuilds", S.Skin() == "materialglass" and NS.Demo.window().wi
 NS.Demo.setTheme(9)
 MOCK.check("dragonui rebuilds", S.Skin() == "dragonui" and NS.Demo.window().dragonRing ~= nil
 	and NS.Demo.window().dragonRing.band > 14)
+-- The pack's two themes follow, by label, and rebuild the window in their skins.
+NS.Demo.setTheme(10)
+MOCK.check("pack palette rebuilds", S.Skin() == "midnight" and NS.Demo.window():IsShown())
+NS.Demo.setTheme(11)
+MOCK.check("pack skin rebuilds", S.Skin() == "slate" and NS.Demo.window().width == 680 + 10)
 NS.Demo.setTheme(8)
 -- The Layout page's tabs: the first starts selected, and clicking another moves the selection.
 local parts = NS.Demo.parts

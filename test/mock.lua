@@ -183,7 +183,32 @@ CreateFont = function(name) local f = Font() if name then _G[name] = f end retur
 unpack = unpack or table.unpack
 LOCALIZED_CLASS_NAMES_MALE = { PALADIN = "Paladin", MAGE = "Mage", HUNTER = "Hunter", WARRIOR = "Warrior" }
 DEFAULT_CHAT_FRAME = { AddMessage = function(_, msg) mock.lastMessage = msg end }
-GetAddOnMetadata = function() return "test" end
+-- the installed addons, as { name, enabled, loadOnDemand, loaded, meta = { field = value }, load = function() }
+mock.addons = {}
+local function addon(name)
+	for i, a in ipairs(mock.addons) do
+		if a.name == name or i == name then return a end
+	end
+end
+GetAddOnMetadata = function(name, field)
+	local a = addon(name)
+	return a and a.meta and a.meta[field] or (not a and "test" or nil)
+end
+GetNumAddOns = function() return #mock.addons end
+GetAddOnInfo = function(i)
+	local a = addon(i)
+	return a.name, a.name, "", a.enabled and 1 or nil, a.enabled and 1 or nil
+end
+IsAddOnLoaded = function(name) local a = addon(name) return a and a.loaded and 1 or nil end
+IsAddOnLoadOnDemand = function(name) local a = addon(name) return a and a.loadOnDemand and 1 or nil end
+mock.loads = 0
+LoadAddOn = function(name)
+	local a = addon(name)
+	mock.loads = mock.loads + 1
+	a.loaded = true
+	if a.load then a.load() end
+	return 1
+end
 wipe = function(t)
 	for k in pairs(t) do t[k] = nil end
 	return t

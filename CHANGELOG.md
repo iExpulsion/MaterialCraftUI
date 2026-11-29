@@ -9,7 +9,16 @@
 - **Skin Hooks:** skins can draw scroll bars (`scrollBar`, `paintScrollBar`) and dropdown buttons (`dropdown`), color
   dropdown menu headings (`menuHeading`), and tell a rule under a header from one over a footer (`line`'s `where`).
 - **Saved Skin Kept:** a saved skin that isn't there for a session (one that needs another addon) stays saved, and
-  Material draws until it's back.
+  Material draws until it's back. The title bar's Theme button says so on hover (`S.Settings.MissingSkin()`).
+- **Skins from Other Addons:** any addon can add themes to every addon built on the kit. A Load on Demand addon
+  tagged `## X-MaterialCraftUI-Skins: 1` appends its skins to the shared `MaterialCraftUISkins` list, and each copy
+  loads it and builds them with its own kit in `S.Settings.Use` (or `S.LoadOutsideSkins()`), whatever the load
+  order. Skins are versioned by `S.SKIN_API` (1). The guide for skin authors is `docs/SKINS.md`, and
+  `examples/MaterialCraftUISkinPack` is a working pack with two themes, which the demo lists when it's installed.
+- **Skin Fallbacks:** every drawing function is optional now. A skin leaves out any family (a builder and its
+  painter, such as `button` and `paintButton`) and Material draws it; a skin with only a scheme is a whole theme.
+- **Atlases from Elsewhere:** `S.RegisterAtlas` takes the texture's full path as a fourth argument, and
+  `tools/pack_art.py` writes a skin pack's atlas when its `pieces.json` has a `path`.
 
 ## 1.10.0
 

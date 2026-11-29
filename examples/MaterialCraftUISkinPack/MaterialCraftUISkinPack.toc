@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: MaterialCraftUI Skin Pack
+## Notes: Two example themes for addons built on MaterialCraftUI. Pick them in each addon's Theme menu.
+## Version: 1.0.0
+## LoadOnDemand: 1
+## X-MaterialCraftUI-Skins: 1
+
+Skins.lua

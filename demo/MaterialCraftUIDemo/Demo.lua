@@ -20,11 +20,17 @@ local THEMES = {
 	{ value = 8, text = "Material Glass", skin = "materialglass", roles = { primary = "ffc400" },
 		tooltip = "S.UseSkin(\"materialglass\", { primary = \"ffc400\" }): Material on see-through glass." },
 }
--- the DragonUI skin is there only while DragonUI is loaded
+-- The DragonUI skin is there only while DragonUI is loaded, and skin packs (docs/SKINS.md) add theirs.
+local TOOLTIPS = { dragonui = "S.UseSkin(\"dragonui\"): DragonUI's own frames and controls, drawn from DragonUI." }
+local listed = { material = true }
+for _, t in ipairs(THEMES) do
+	if t.skin then listed[t.skin] = true end
+end
+S.LoadOutsideSkins()
 for _, s in ipairs(S.Skins()) do
-	if s.key == "dragonui" then
-		THEMES[#THEMES + 1] = { value = #THEMES + 1, text = "DragonUI", skin = "dragonui",
-			tooltip = "S.UseSkin(\"dragonui\"): DragonUI's own frames and controls, drawn from DragonUI." }
+	if not listed[s.key] then
+		THEMES[#THEMES + 1] = { value = #THEMES + 1, text = s.label, skin = s.key, roles = { primary = "ffc400" },
+			tooltip = TOOLTIPS[s.key] or s.credit or ("S.UseSkin(\"" .. s.key .. "\")") }
 	end
 end
 

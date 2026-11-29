@@ -114,7 +114,7 @@ f:SetScript("OnHide", S.Dismiss)
 `demo/MaterialCraftUIDemo` is a small addon that shows every control in one window: each button kind and its
 disabled look, a segmented button, a popup, inputs, dropdowns, checkboxes, sliders, a tab bar, a list dragged
 into order, single and multi pickers, split panes, a dialog that grows with its text, every color role, and a
-scrolling table with a right-click menu. Dropdowns in its title bar switch between a few themes and the Cognac, Classic and Material Glass skins (and DragonUI, with DragonUI loaded), and
+scrolling table with a right-click menu. Dropdowns in its title bar switch between a few themes and the Cognac, Classic and Material Glass skins (and DragonUI, with DragonUI loaded, and any skin pack's themes), and
 set the window size. Copy the folder into
 `Interface\AddOns` and type `/mcui` in game.
 
@@ -270,13 +270,17 @@ who picked it keeps that choice through a session without DragonUI, drawn as Mat
 #### Making a Skin
 
 `S.RegisterSkin(key, def)` adds one. `def` has a `label`, an optional `credit`, an optional scheme as `roles`, and
-`colors(c)` to set colors apart from the scheme. Its `metrics` override `S.metrics`. Its drawing functions are
-`button(b)` and `paintButton(b, enabled)`, `frame(f, role)`, `well(f)`, `sidebar(side)`, `highlight(f)`, `navEntry(b)` and
-`paintNav(b, on)`, and `input(e, tall)` and `paintInput(e)`. Optional ones fall back to Material's: `check(b)` and
-`paintCheck(b)`, `slider(s)` and `paintSlider(s)`, `progressBar(p)` and `paintProgress(p)`, `scrollBar(bar)` and
-`paintScrollBar(bar, hovered)`, `row(r, bar)` and `paintRow(r, on)`, `split(holder)`, and `tab(b)` and
-`paintTab(b, on)`. `dropdown(b)` restyles a button `S.AddArrow` gave an arrow (`b.arrow`) before it's painted
-again. `line(parent, kind, where)` gets the edge `S.Rule` runs along. `Skins/Cognac/Skin.lua` is a full example.
+`colors(c)` to set colors apart from the scheme. Its `metrics` override `S.metrics`. Its drawing functions come in
+families of a builder and its painter, such as `button(b)` and `paintButton(b, enabled)`; a family it leaves out is
+drawn by Material's. [docs/SKINS.md](docs/SKINS.md) lists them all. `Skins/Cognac/Skin.lua` is a full example.
+
+#### Skins from Other Addons
+
+Other addons can add themes to every addon built on MaterialCraftUI, without touching them: a Load on Demand addon
+tagged `## X-MaterialCraftUI-Skins: 1` appends its skins to the shared `MaterialCraftUISkins` list, and each copy of
+the kit loads it and builds them when `S.Settings.Use` runs (an addon not using `S.Settings` calls
+`S.LoadOutsideSkins()` before `S.UseSkin`). [docs/SKINS.md](docs/SKINS.md) is the guide for skin authors, and
+`examples/MaterialCraftUISkinPack` a working pack with two themes. `S.SKIN_API` is the skin API version.
 
 Painted skins draw from an atlas. `tools/pack_art.py` packs the pieces named in a `pieces.json` from their source
 sheets into one power-of-two texture, trims their empty margins, and writes the `S.RegisterAtlas` call. The 3.3.5
