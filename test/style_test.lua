@@ -85,6 +85,30 @@ inScroll.scripts.OnClick(inScroll)
 MOCK.check("menu out on UIParent", inScroll.menu.parent == UIParent and inScroll.menu.shown
 	and math.abs(inScroll.menu:GetEffectiveScale() - 1.5) < 1e-9 and inScroll.menu.strata == "FULLSCREEN_DIALOG")
 
+-- A menu whose items are longer than its dropdown is wide grows to fit the longest one, so no item is cut off.
+local narrow = S.Dropdown(parent, 100, function() end)
+narrow:SetOptions({ { value = 1, text = "Save Filter as Template..." }, { value = 2, text = "Load" } })
+narrow.items[1].text.GetStringWidth = function() return 180 end
+narrow:SetOptions({ { value = 1, text = "Save Filter as Template..." }, { value = 2, text = "Load" } })
+MOCK.check("menu as wide as its longest item", narrow.menu:GetWidth() == 180 + 16 + 2 * m
+	and narrow.items[2]:GetWidth() == 180 + 16)
+
+-- Hovering a dropdown whose choice is cut off shows the whole choice in a tooltip.
+local tipText
+local setText, show = GameTooltip.SetText, GameTooltip.Show
+GameTooltip.SetText = function(_, text) tipText = text end
+GameTooltip.Show = function() end
+narrow:SetText("Attunable (Character)")
+narrow.label.width = 60
+narrow.label.GetStringWidth = function() return 120 end
+narrow.scripts.OnEnter(narrow)
+MOCK.check("cut-off choice in a tooltip", tipText == "Attunable (Character)")
+tipText = nil
+narrow.label.GetStringWidth = function() return 40 end
+narrow.scripts.OnEnter(narrow)
+MOCK.check("no tooltip when the choice fits", tipText == nil)
+GameTooltip.SetText, GameTooltip.Show = setText, show
+
 -- A slider starts at its minimum, shows its value to its right, and SetValue sets it quietly, on a step.
 local changes = {}
 local sl = S.Slider(parent, 160, 50, 200, 25, function(v) changes[#changes + 1] = v end,
