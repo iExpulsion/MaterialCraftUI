@@ -20,8 +20,8 @@ runtime, so two addons using different versions never affect each other.
 - **Color Roles:** window, panel and well surfaces, borders, an accent, text, and good, warning and bad colors.
 - **Themes:** swap in your own accent or a whole Material 3 scheme with one call.
 - **Skins:** change how the controls are drawn, not just their colors. The flat Material skin is built in, and the
-  optional Classic (the default UI's own look), painted Cognac and see-through Material Glass skins come in their
-  own folders.
+  optional Classic (the default UI's own look), painted Cognac, see-through Material Glass and DragonUI skins come
+  in their own folders.
 - **Controls:** buttons in five kinds, checkboxes, sliders, dropdowns, and one-line or multi-line inputs with
   placeholders.
 - **Text That Fits:** wrapped text and stacked rows, so dialogs grow with their text in any skin or font.
@@ -114,14 +114,14 @@ f:SetScript("OnHide", S.Dismiss)
 `demo/MaterialCraftUIDemo` is a small addon that shows every control in one window: each button kind and its
 disabled look, a segmented button, a popup, inputs, dropdowns, checkboxes, sliders, a tab bar, a list dragged
 into order, single and multi pickers, split panes, a dialog that grows with its text, every color role, and a
-scrolling table with a right-click menu. Dropdowns in its title bar switch between a few themes and the Cognac, Classic and Material Glass skins, and
+scrolling table with a right-click menu. Dropdowns in its title bar switch between a few themes and the Cognac, Classic and Material Glass skins (and DragonUI, with DragonUI loaded), and
 set the window size. Copy the folder into
 `Interface\AddOns` and type `/mcui` in game.
 
 Its `UI/Style.lua` and `UI/Skins` are synced copies like any addon's. After changing the kit, refresh them with:
 
 ```bash
-py -I -X utf8 tools/sync_style.py demo MaterialCraftUIDemo Cognac Classic MaterialGlass
+py -I -X utf8 tools/sync_style.py demo MaterialCraftUIDemo Cognac Classic MaterialGlass DragonUI
 ```
 
 ## Reference
@@ -140,6 +140,7 @@ py -I -X utf8 tools/sync_style.py demo MaterialCraftUIDemo Cognac Classic Materi
 | `rowHover`, `rowSelected` | The same for table and list rows (`hover` and `selected` unless a skin sets them) |
 | `navSelected` | The selected entry's label in a navigation sidebar (`heading` unless a skin sets it) |
 | `arrow`, `scrollThumb`, `scrollThumbHover` | Dropdown arrows and scrollbar thumbs |
+| `menuHeading` | Headings in dropdown menus (`outline` unless a skin sets it) |
 | `good`, `warn`, `bad`, `badDim` | Status colors |
 
 Your addon can also add its own colors to `S.colors`. They stay there when the theme changes.
@@ -212,6 +213,7 @@ UI\Skins\Cognac\Atlas.lua
 UI\Skins\Cognac\Skin.lua
 UI\Skins\Classic\Skin.lua
 UI\Skins\MaterialGlass\Skin.lua
+UI\Skins\DragonUI\Skin.lua
 ```
 
 Pick one with `S.UseSkin(key, roles)` before building any frames. A skin with a scheme of its own ignores
@@ -258,15 +260,23 @@ that texture, which `tools/make_grain.py` draws:
 py -I -X utf8 tools/make_grain.py
 ```
 
+**DragonUI** matches the DragonUI addon: its metal-framed windows on rock,
+diamond-studded popups, red buttons, dark dropdowns, minimal checkboxes, sliders and scroll bars, and its options
+tabs and list highlights. A window's title band grows to meet the rule under its title bar
+(`S.Rule(bar, "BOTTOM")`). It draws DragonUI's own art and ships none, so it's offered only while DragonUI is
+loaded with every piece it uses; add `## OptionalDeps: DragonUI` to your `.toc` so DragonUI loads first. A player
+who picked it keeps that choice through a session without DragonUI, drawn as Material meanwhile.
+
 #### Making a Skin
 
 `S.RegisterSkin(key, def)` adds one. `def` has a `label`, an optional `credit`, an optional scheme as `roles`, and
 `colors(c)` to set colors apart from the scheme. Its `metrics` override `S.metrics`. Its drawing functions are
 `button(b)` and `paintButton(b, enabled)`, `frame(f, role)`, `well(f)`, `sidebar(side)`, `highlight(f)`, `navEntry(b)` and
 `paintNav(b, on)`, and `input(e, tall)` and `paintInput(e)`. Optional ones fall back to Material's: `check(b)` and
-`paintCheck(b)`, `slider(s)` and `paintSlider(s)`, `progressBar(p)` and `paintProgress(p)`, and `tab(b)` and
-`paintTab(b, on)`. `Skins/Cognac/Skin.lua` is a
-full example.
+`paintCheck(b)`, `slider(s)` and `paintSlider(s)`, `progressBar(p)` and `paintProgress(p)`, `scrollBar(bar)` and
+`paintScrollBar(bar, hovered)`, `row(r, bar)` and `paintRow(r, on)`, `split(holder)`, and `tab(b)` and
+`paintTab(b, on)`. `dropdown(b)` restyles a button `S.AddArrow` gave an arrow (`b.arrow`) before it's painted
+again. `line(parent, kind, where)` gets the edge `S.Rule` runs along. `Skins/Cognac/Skin.lua` is a full example.
 
 Painted skins draw from an atlas. `tools/pack_art.py` packs the pieces named in a `pieces.json` from their source
 sheets into one power-of-two texture, trims their empty margins, and writes the `S.RegisterAtlas` call. The 3.3.5

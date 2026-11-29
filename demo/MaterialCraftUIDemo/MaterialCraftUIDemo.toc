@@ -3,10 +3,12 @@
 ## Notes: Every MaterialCraftUI control in one window, for trying the kit and taking screenshots. /mcui
 ## Author: Expulsion
 ## Version: 1.10.0
+## OptionalDeps: DragonUI
 
 UI\Style.lua
 UI\Skins\Cognac\Atlas.lua
 UI\Skins\Cognac\Skin.lua
 UI\Skins\Classic\Skin.lua
 UI\Skins\MaterialGlass\Skin.lua
+UI\Skins\DragonUI\Skin.lua
 Demo.lua

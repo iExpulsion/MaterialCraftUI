@@ -7,8 +7,12 @@ local rescales = 0
 local db = { skin = "nonsense" }
 S.Settings.Use(db, { name = "Test Addon", theme = { primary = "ffc400" }, onRescaled = function() rescales = rescales + 1 end })
 
--- an unknown skin falls back to Material, and the sizes get their defaults
-MOCK.check("defaults", db.skin == "material" and db.pixelScale == true and db.windowScale == 1 and S.Skin() == "material")
+-- an unknown skin draws Material this session but stays saved, and the sizes get their defaults
+MOCK.check("defaults", db.skin == "nonsense" and db.pixelScale == true and db.windowScale == 1 and S.Skin() == "material")
+local fresh = {}
+S.Settings.Use(fresh, { name = "Test Addon", theme = { primary = "ffc400" } })
+MOCK.check("no skin saved", fresh.skin == "material")
+S.Settings.Use(db, { name = "Test Addon", theme = { primary = "ffc400" }, onRescaled = function() rescales = rescales + 1 end })
 MOCK.check("reload prompt defined", StaticPopupDialogs.TESTADDON_THEME_RELOAD
 	and StaticPopupDialogs.TESTADDON_THEME_RELOAD.text:find("^Test Addon switches"))
 

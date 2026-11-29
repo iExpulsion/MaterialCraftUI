@@ -87,8 +87,9 @@ local function build()
 	c.badDim = M3.errorContainer
 	c.red, c.blue, c.green, c.yellow = M3.red, M3.blue, M3.green, M3.yellow
 	-- roles a skin can set apart from the scheme: table rows, the selected entry of a navigation list, dropdown
-	-- arrows and scroll bars
+	-- arrows, scroll bars and headings in dropdown menus
 	c.rowHover = c.hover
+	c.menuHeading = c.outline
 	c.rowSelected = c.selected
 	c.navSelected = c.heading
 	c.arrow = c.muted
@@ -386,8 +387,9 @@ end
 -- A divider line in the skin's look, as a texture and its thickness. kind: "rule" under a title bar or a panel's
 -- header (a skin whose frames are drawn borders can leave it out), "tabs" under a tab bar, "header" under a table's
 -- column headers, "heading" beside a section heading.
-local function line(parent, kind)
-	return (skin.line or skins.material.line)(parent, kind)
+-- S.Rule also passes where, the edge it runs along ("BOTTOM" under a title bar or header, "TOP" over a footer).
+local function line(parent, kind, where)
+	return (skin.line or skins.material.line)(parent, kind, where)
 end
 
 -- A divider for a layout of your own: a texture to anchor and the thickness to give it. kind as above (default
@@ -415,7 +417,7 @@ end
 -- A divider along one edge of a frame. kind: "rule" (default) under a title bar or a panel's header, "tabs" under a
 -- tab bar, which a skin with tab art can draw where it leaves out the other rules.
 function S.Rule(parent, where, kind)
-	local t, h = line(parent, kind or "rule")
+	local t, h = line(parent, kind or "rule", where)
 	t:SetHeight(h)
 	t:SetPoint(where .. "LEFT")
 	t:SetPoint(where .. "RIGHT")
@@ -435,14 +437,17 @@ function S.ScrollBar(scroll, scrollName)
 	bar:ClearAllPoints()
 	bar:SetPoint("TOPLEFT", scroll, "TOPRIGHT", 4, 0)
 	bar:SetPoint("BOTTOMLEFT", scroll, "BOTTOMRIGHT", 4, 0)
-	local track = S.Solid(bar, "BACKGROUND", S.colors.scrollTrack)
-	track:SetAllPoints()
-	bar:SetThumbTexture(WHITE)
-	local thumb = bar:GetThumbTexture()
-	thumb:SetSize(6, 40)
-	thumb:SetVertexColor(unpack(S.colors.scrollThumb))
-	bar:HookScript("OnEnter", function() thumb:SetVertexColor(unpack(S.colors.scrollThumbHover)) end)
-	bar:HookScript("OnLeave", function() thumb:SetVertexColor(unpack(S.colors.scrollThumb)) end)
+	S.SkinScrollBar(bar)
+	return bar
+end
+
+-- A vertical Slider's track and thumb in the skin's look, given its width; the thumb lights while hovered.
+function S.SkinScrollBar(bar)
+	bar.skin = skin.scrollBar and skin or skins.material
+	bar.skin.scrollBar(bar)
+	bar.skin.paintScrollBar(bar, false)
+	bar:HookScript("OnEnter", function(self) self.skin.paintScrollBar(self, true) end)
+	bar:HookScript("OnLeave", function(self) self.skin.paintScrollBar(self, false) end)
 	return bar
 end
 
@@ -905,6 +910,10 @@ function S.AddArrow(b)
 	arrow:SetDesaturated(true)
 	arrow:SetVertexColor(unpack(S.colors.arrow))
 	b.arrow = arrow
+	if b.skin.dropdown then
+		b.skin.dropdown(b)
+		paint(b)
+	end
 	-- a choice too long for the button shows whole in a tooltip
 	b:HookScript("OnEnter", function(self)
 		local label = self.label
@@ -1024,7 +1033,7 @@ function S.Dropdown(parent, width, onSelect)
 			item:EnableMouse(not heading)
 			item.value, item.tooltip, item.preview = opt.value, opt.tooltip, opt.preview
 			item.text:SetText(heading and opt.heading or opt.text)
-			item.text:SetTextColor(unpack(heading and S.colors.outline or S.colors.text))
+			item.text:SetTextColor(unpack(heading and S.colors.menuHeading or S.colors.text))
 			item.text:ClearAllPoints()
 			item.text:SetPoint("LEFT", 8, heading and -2 or 0)
 			if heading then
@@ -1734,14 +1743,7 @@ function Table.New(parent, name, width, height, opts)
 	-- the same 2px gap below the header's rule as above the bottom border
 	bar:SetPoint("TOPRIGHT", -inset - 2, -inset - self.bodyTop - 2)
 	bar:SetPoint("BOTTOMRIGHT", -inset - 2, inset + 2)
-	local track = S.Solid(bar, "BACKGROUND", C.scrollTrack)
-	track:SetAllPoints()
-	bar:SetThumbTexture(WHITE)
-	local thumb = bar:GetThumbTexture()
-	thumb:SetSize(6, 40)
-	thumb:SetVertexColor(unpack(C.scrollThumb))
-	bar:SetScript("OnEnter", function() thumb:SetVertexColor(unpack(S.colors.scrollThumbHover)) end)
-	bar:SetScript("OnLeave", function() thumb:SetVertexColor(unpack(S.colors.scrollThumb)) end)
+	S.SkinScrollBar(bar)
 	bar:SetMinMaxValues(0, 0)
 	bar:SetValueStep(1)
 	bar:SetValue(0)
@@ -2503,7 +2505,9 @@ end
 -- paintCheck(b) (b.on, b.usable, b.hovered); a skin without them gets Material's checkbox. Likewise optionally
 -- slider(s) and paintSlider(s) (s.usable, s.hovered; the handle is s:GetThumbTexture()), else Material's slider,
 -- and row(r, bar) and paintRow(r, on) for list and table rows (hover and selected; bar: the list would like an
--- accent bar on the selected row), else Material's.
+-- accent bar on the selected row), else Material's. Also optional: scrollBar(bar) and paintScrollBar(bar, hovered)
+-- for scroll bars (a vertical Slider already given its width), and dropdown(b), run on a button S.AddArrow has
+-- given b.arrow, before it's painted again.
 function S.RegisterSkin(key, def)
 	skins[key] = def
 end
@@ -2746,6 +2750,16 @@ S.RegisterSkin("material", {
 	paintProgress = function(p)
 		p.fill:SetVertexColor(unpack(p.complete and S.colors.good or S.colors.accent))
 	end,
+	-- a faint track and a flat thumb as wide as the bar
+	scrollBar = function(bar)
+		local track = S.Solid(bar, "BACKGROUND", S.colors.scrollTrack)
+		track:SetAllPoints()
+		bar:SetThumbTexture(WHITE)
+		bar:GetThumbTexture():SetSize(bar:GetWidth() or 6, 40)
+	end,
+	paintScrollBar = function(bar, hovered)
+		bar:GetThumbTexture():SetVertexColor(unpack(hovered and S.colors.scrollThumbHover or S.colors.scrollThumb))
+	end,
 	-- the soft border at rest, the stronger outline on hover, the accent while focused
 	paintInput = function(e)
 		(e.box or e):SetBackdropBorderColor(unpack(e.focused and S.colors.accent or e.hovered and S.colors.outline or S.colors.border))
@@ -2977,10 +2991,11 @@ end
 -- Missing or unknown values in db get their defaults.
 function Settings.Use(db, opts)
 	settingsDb, settingsOpts = db, opts or {}
-	if not skinLabel(db.skin) then db.skin = "material" end
+	if db.skin == nil then db.skin = "material" end
 	if db.pixelScale == nil then db.pixelScale = true end
 	if db.windowScale == nil then db.windowScale = 1 end
-	S.UseSkin(db.skin, settingsOpts.theme)
+	-- a saved skin that isn't here this session (one that needs another addon) stays saved for the next
+	S.UseSkin(skinLabel(db.skin) and db.skin or "material", settingsOpts.theme)
 	S.SetWindowScale(db.windowScale)
 	StaticPopupDialogs[RELOAD_POPUP] = {
 		text = (settingsOpts.name or ADDON) .. " switches to the %s theme after a reload. Reload now?",

@@ -20,6 +20,13 @@ local THEMES = {
 	{ value = 8, text = "Material Glass", skin = "materialglass", roles = { primary = "ffc400" },
 		tooltip = "S.UseSkin(\"materialglass\", { primary = \"ffc400\" }): Material on see-through glass." },
 }
+-- the DragonUI skin is there only while DragonUI is loaded
+for _, s in ipairs(S.Skins()) do
+	if s.key == "dragonui" then
+		THEMES[#THEMES + 1] = { value = #THEMES + 1, text = "DragonUI", skin = "dragonui",
+			tooltip = "S.UseSkin(\"dragonui\"): DragonUI's own frames and controls, drawn from DragonUI." }
+	end
+end
 
 local NAV = {
 	{ "Controls", { "Buttons", "Forms", "Layout", "Text" } },

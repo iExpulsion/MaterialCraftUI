@@ -6,6 +6,11 @@ LOAD("Skins/Cognac/Atlas.lua")
 LOAD("Skins/Cognac/Skin.lua")
 LOAD("Skins/Classic/Skin.lua")
 LOAD("Skins/MaterialGlass/Skin.lua")
+-- DragonUI loaded, with an atlas answering every piece, so the demo offers the DragonUI skin too
+DragonUI = { _dir = "Interface\\AddOns\\DragonUI\\Textures\\", ForeverAtlas = setmetatable({}, { __index = function()
+	return { "Interface\\AddOns\\DragonUI\\Textures\\ForeverUI\\sheet", 20, 20, 0, 1, 0, 1 }
+end }) }
+LOAD("Skins/DragonUI/Skin.lua")
 
 local file = io.open(ROOT .. "/demo/MaterialCraftUIDemo/Demo.lua", "r")
 local src = file:read("*a")
@@ -44,6 +49,11 @@ MOCK.check("classic rebuilds", S.Skin() == "classic" and NS.Demo.window().width 
 NS.Demo.setTheme(8)
 MOCK.check("glass rebuilds", S.Skin() == "materialglass" and NS.Demo.window().width == 680
 	and math.abs(S.colors.accent[1] - 1) < 0.001 and NS.Demo.window().grain ~= nil)
+-- With DragonUI loaded the DragonUI entry rebuilds it in the metal frame, its title band meeting the title bar.
+NS.Demo.setTheme(9)
+MOCK.check("dragonui rebuilds", S.Skin() == "dragonui" and NS.Demo.window().dragonRing ~= nil
+	and NS.Demo.window().dragonRing.band > 14)
+NS.Demo.setTheme(8)
 -- The Layout page's tabs: the first starts selected, and clicking another moves the selection.
 local parts = NS.Demo.parts
 local tabs = parts.tabs

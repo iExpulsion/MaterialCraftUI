@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **DragonUI Skin:** a skin matching the DragonUI addon, drawn from DragonUI's own art: metal-framed windows on
+  rock with a title band sized to the title bar, diamond-studded popups, red buttons, dark dropdowns, minimal
+  checkboxes, sliders and scroll bars, options tabs and list highlights, and gold menu headings. It's offered only
+  while DragonUI is loaded; list DragonUI under your `.toc`'s `OptionalDeps`.
+- **Skin Hooks:** skins can draw scroll bars (`scrollBar`, `paintScrollBar`) and dropdown buttons (`dropdown`), color
+  dropdown menu headings (`menuHeading`), and tell a rule under a header from one over a footer (`line`'s `where`).
+- **Saved Skin Kept:** a saved skin that isn't there for a session (one that needs another addon) stays saved, and
+  Material draws until it's back.
+
 ## 1.10.0
 
 - **Table Checkboxes:** an `S.Table` column marked `check` holds a checkbox on each row: `opts.checked(item, key)`
