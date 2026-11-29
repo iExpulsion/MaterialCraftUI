@@ -22,6 +22,8 @@ runtime, so two addons using different versions never affect each other.
 - **Skins:** change how the controls are drawn, not just their colors. The flat Material skin is built in, and the
   optional Classic (the default UI's own look), painted Cognac, see-through Material Glass and DragonUI skins come
   in their own folders.
+- **Skins from Other Addons:** a skin pack adds themes to every addon built on the kit, with no change to them
+  ([docs/SKINS.md](docs/SKINS.md)).
 - **Controls:** buttons in five kinds, checkboxes, sliders, dropdowns, and one-line or multi-line inputs with
   placeholders.
 - **Text That Fits:** wrapped text and stacked rows, so dialogs grow with their text in any skin or font.

@@ -21,6 +21,13 @@
   painter, such as `button` and `paintButton`) and Material draws it; a skin with only a scheme is a whole theme.
 - **Atlases from Elsewhere:** `S.RegisterAtlas` takes the texture's full path as a fourth argument, and
   `tools/pack_art.py` writes a skin pack's atlas when its `pieces.json` has a `path`.
+- **Menus Fit Their Items:** a dropdown menu grows wider than its dropdown to fit its longest item, measured uncut
+  with the new `S.TextWidth(text, size)`, so no item is cut off.
+- **Fixed:** a second `S.List` or `S.TextArea` given the same name as an earlier one couldn't scroll, and drove the
+  first one's scroll bar instead (the client keeps the first frame of a name). A taken name now gets a number added.
+- **Fixed:** hovering a dropdown showed its choice in a tooltip even when the choice fit; it now shows only when the
+  choice is cut off.
+- **Fixed:** Cognac's button labels sat about a pixel below the middle of their gold plates.
 
 ## 1.10.0
 
