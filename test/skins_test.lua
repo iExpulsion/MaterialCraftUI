@@ -58,6 +58,14 @@ b.scripts.OnSizeChanged(b)
 local p = b.plate.textures
 MOCK.check("plate resized", near(p[1].width + p[2].width + p[3].width, 140)
 	and near(p[1].height + p[4].height + p[7].height, S.CONTROL_H) and near(p[3].width, p[1].width))
+-- The gold plate and its glow sit 1 lower, so their rim centers on the label; the bezel and chip stay centered.
+MOCK.check("plate rim on the label", p[1].point[5] == -1 and b.glow.textures[1].point[5] == -1)
+x.scripts.OnSizeChanged(x)
+seg.scripts.OnSizeChanged(seg)
+MOCK.check("bezel and chip centered", x.plate.textures[1].point[5] == 0 and seg.plate.textures[1].point[5] == 0)
+b:Enable()
+b.scripts.OnEnable(b)
+MOCK.check("plate stays lowered across faces", b.platePiece == "button_normal" and p[1].point[5] == -1)
 
 -- Part of a piece maps through to the matching part of its atlas coordinates.
 local t, whole = parent:CreateTexture(), parent:CreateTexture()

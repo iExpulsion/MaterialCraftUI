@@ -49,14 +49,18 @@ end
 
 -- A plate under the button's label (hidden until painted) and the additive hover glow: nine-slices scaled to the
 -- button's height, so their rims stay even however wide it is.
+-- The gold plates' rims sit above the middle of their art, which put labels about a pixel low on them (2026-11-28),
+-- so they're drawn this much lower. The bezel and the chip are centered already.
+local RIM_DROP = { button_normal = 1, button_pressed = 1, button_disabled = 1, button_hover = 1 }
+
 local function plate(b)
 	b.plate = S.NineSlice(b, "BORDER", ATLAS, "button_normal", PLATE_CUT)
 	b.plate:Hide()
 	b.glow = S.NineSlice(b, "HIGHLIGHT", ATLAS, "button_hover", PLATE_CUT)
 	b.glow:SetBlendMode("ADD")
 	follow(b, function(w, h)
-		b.plate:Layout(w, h)
-		b.glow:Layout(w, h)
+		b.plate:Layout(w, h, 0, RIM_DROP[b.plate.piece] or 0)
+		b.glow:Layout(w, h, 0, RIM_DROP.button_hover)
 	end)
 end
 
@@ -64,6 +68,7 @@ end
 local function showPlate(b, piece)
 	b.platePiece = piece
 	b.plate:SetPiece(piece)
+	if b.plate.w then b.plate:Layout(b.plate.w, b.plate.h, 0, RIM_DROP[piece] or 0) end
 	b.plate:Show()
 end
 
