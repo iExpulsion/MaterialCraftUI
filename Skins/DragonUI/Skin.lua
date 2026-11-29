@@ -27,7 +27,9 @@ local RULE_ROWS, RULE_H = { 73, 81 }, 4
 -- A popup's diamond-studded frame is drawn at half size; its fill starts inside the wood.
 local DIAMOND_SCALE, POPUP_FILL_INSET = 0.5, 7
 -- The menu art hangs past the menu's edges, as DragonUI places it.
-local MENU = { left = -10, top = 3, right = 10, bottom = -3, cap = 20 }
+-- The art's bottom pieces carry about 3 more transparent rows below the border than the top ones above it, so it
+-- hangs 3 further down than DragonUI places it, leaving the same room over the first row as under the last.
+local MENU = { left = -10, top = 3, right = 10, bottom = -6, cap = 20 }
 local MENU_INSET = 10
 -- The options box rails, which a well's corner pieces carry 14 and 13 in from their outer edges.
 local BOX_X, BOX_Y = 14, 13
