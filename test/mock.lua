@@ -135,7 +135,9 @@ CreateFrame = function(_, name, parent)
 	f.parent = parent
 	mock.created = mock.created or {}
 	mock.created[#mock.created + 1] = f
-	if name then
+	-- The client keeps the first frame of a name in its globals: a second one of the same name (the demo rebuilding
+	-- its window) left _G and the template's handlers on the first one's scroll bar (2026-11-28).
+	if name and _G[name] == nil then
 		_G[name] = f
 		_G[name .. "Text"] = Stub()
 		local bar = Stub()

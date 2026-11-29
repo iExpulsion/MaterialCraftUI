@@ -3,6 +3,13 @@
 local S = NS.Style
 
 local list = S.List.New(UIParent, "TestList", 200, 100)
+-- A second list asked for the same name gets a free one, so its scroll bar and the template's handlers are its own
+-- rather than the first list's.
+local again = S.List.New(UIParent, "TestList", 200, 100)
+MOCK.check("same name made free", again.name == "TestList2" and _G.TestList2 == again.scroll
+	and _G.TestList == list.scroll and _G.TestList2ScrollBarScrollUpButton.parent ~= _G.TestList2ScrollBar)
+local area = S.TextArea(UIParent, "TestList", 200, 100)
+MOCK.check("text area name made free", _G.TestList3 == area.scroll)
 local clicked, dropped, removed
 local function build(extra)
 	list:Begin()

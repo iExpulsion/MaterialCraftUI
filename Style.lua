@@ -2026,9 +2026,23 @@ function List.AutoHideBar(scroll, scrollName, onToggle)
 	return update
 end
 
+-- A global name no frame has yet, from `name` with a number added if it's taken. The client keeps the first frame
+-- of a name in its globals, and UIPanelScrollFrameTemplate's handlers find their scroll bar by name, so a second
+-- scroll frame of the same name (a window built again) scrolled the first one's bar and couldn't scroll itself.
+local function freeName(name)
+	local free, n = name, 1
+	while _G[free] ~= nil do
+		n = n + 1
+		free = name .. n
+	end
+	return free
+end
+
 -- style: "content" (default) or "sidebar" (larger row text). `width` leaves room on the right for the scroll bar;
--- `gutter` is that room, which the rows take over while there's nothing to scroll and the bar is hidden.
+-- `gutter` is that room, which the rows take over while there's nothing to scroll and the bar is hidden. `name` is
+-- the scroll frame's global name, with a number added if a frame has it already (list.name is the one used).
 function List.New(parent, name, width, height, style, gutter)
+	name = freeName(name)
 	local self = setmetatable({ rows = {}, headers = {}, headerCount = 0, count = 0, height = 0,
 		style = LIST_STYLES[style or "content"], width = width, name = name }, { __index = List })
 	self.scroll = CreateFrame("ScrollFrame", name, parent, "UIPanelScrollFrameTemplate")
@@ -2824,6 +2838,7 @@ skin = skins.material
 -- string to copy).
 function S.TextArea(parent, name, width, height, opts)
 	opts = opts or {}
+	name = freeName(name)
 	local box = CreateFrame("Frame", nil, parent)
 	box:SetSize(width, height)
 	S.Well(box)
