@@ -11,6 +11,8 @@ textures, so art drawn several times smaller than it's painted turns grainy unle
 Raise "prepare" for sharper art at high UI scales; the source sheets keep their full size, and the skin's code
 still counts in their pixels. A piece without "draw" is packed exactly as painted. Each piece is packed with a
 margin copied from around it on its source sheet, so filtering at its edges samples what it did on the original.
+A piece with "rotate": 90 is packed turned a quarter clockwise (its rect is still on the source sheet), for art
+painted lying down that's drawn standing up.
 The atlas is a power of two on each side, as the 3.3.5 client needs, saved as a run-length encoded TGA.
 
 For a skin pack (docs/SKINS.md), give pieces.json a "path": the texture's game path without its extension, such as
@@ -89,12 +91,20 @@ def prepared(sheet, inner, f):
     return block.crop((ix - MARGIN, iy - MARGIN, ix + sw + MARGIN, iy + sh + MARGIN)), sw, sh
 
 
+def oriented(sheets, p):
+    """The sheet a piece is cut from and its rect there. A piece with "rotate": 90 is turned a quarter clockwise, so
+    one painted lying down is packed standing up; its rect stays in the source sheet's coordinates."""
+    sheet, (x0, y0, x1, y1) = sheets[p['sheet']], p['rect']
+    if p.get('rotate') == 90:
+        return sheet.transpose(Image.Transpose.ROTATE_270), (sheet.height - y1, x0, sheet.height - y0, x1)
+    return sheet, (x0, y0, x1, y1)
+
+
 def build(spec):
     sheets = {k: Image.open(os.path.join(ROOT, p)).convert('RGBA') for k, p in spec['sheets'].items()}
     pieces = {}
     for name, p in spec['pieces'].items():
-        sheet = sheets[p['sheet']]
-        full = tuple(p['rect'])
+        sheet, full = oriented(sheets, p)
         inner = trimmed(sheet, full) if p.get('trim') else full
         block, sw, sh = prepared(sheet, inner, factor(spec, p))
         pieces[name] = (full, inner, block, sw, sh)
@@ -128,16 +138,17 @@ def verify(spec, atlas, table):
         px, py, inner, sw, sh = table[name]['at']
         got = atlas.crop((px, py, px + sw, py + sh))
         f = factor(spec, p)
+        sheet, rect = oriented(sheets, p)
         # a piece packed at full size has to be exactly its source pixels; a shrunk one, exactly the shrink of them
-        want = sheets[p['sheet']].crop(inner) if f == 1.0 else prepared(sheets[p['sheet']], inner, f)[0].crop(
+        want = sheet.crop(inner) if f == 1.0 else prepared(sheet, inner, f)[0].crop(
             (MARGIN, MARGIN, MARGIN + sw, MARGIN + sh))
         if got.tobytes() != want.tobytes():
             sys.exit(f'{name}: packed pixels differ from the source')
         # what trimming dropped has to be fully transparent
-        source = sheets[p['sheet']].crop(inner)
-        full = Image.new('RGBA', (p['rect'][2] - p['rect'][0], p['rect'][3] - p['rect'][1]), (0, 0, 0, 0))
-        full.paste(source, (inner[0] - p['rect'][0], inner[1] - p['rect'][1]))
-        if full.getchannel('A').tobytes() != sheets[p['sheet']].crop(tuple(p['rect'])).getchannel('A').tobytes():
+        source = sheet.crop(inner)
+        full = Image.new('RGBA', (rect[2] - rect[0], rect[3] - rect[1]), (0, 0, 0, 0))
+        full.paste(source, (inner[0] - rect[0], inner[1] - rect[1]))
+        if full.getchannel('A').tobytes() != sheet.crop(rect).getchannel('A').tobytes():
             sys.exit(f'{name}: trimming dropped visible pixels')
 
 

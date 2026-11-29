@@ -6,6 +6,9 @@
   rock with a title band sized to the title bar, diamond-studded popups, red buttons, dark dropdowns, minimal
   checkboxes, sliders and scroll bars, options tabs and list highlights, and gold menu headings. It's offered only
   while DragonUI is loaded; list DragonUI under your `.toc`'s `OptionalDeps`.
+- **Cognac Scroll Bars:** Cognac draws its own scroll bars: a painted gold rail with diamond caps and a gold capsule
+  thumb that brightens on hover, instead of Material's flat track. `tools/pack_art.py` can turn a piece upright
+  (`"rotate": 90`).
 - **Skin Hooks:** skins can draw scroll bars (`scrollBar`, `paintScrollBar`) and dropdown buttons (`dropdown`), color
   dropdown menu headings (`menuHeading`), and tell a rule under a header from one over a footer (`line`'s `where`).
 - **Saved Skin Kept:** a saved skin that isn't there for a session (one that needs another addon) stays saved, and
