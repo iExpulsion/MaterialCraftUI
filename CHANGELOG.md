@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.0
 
 - **DragonUI Skin:** a skin matching the DragonUI addon, drawn from DragonUI's own art: metal-framed windows on
   rock with a title band sized to the title bar, diamond-studded popups, red buttons, dark dropdowns, minimal
