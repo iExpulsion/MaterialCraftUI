@@ -95,17 +95,20 @@ narrow:SetOptions({ { value = 1, text = "Save Filter as Template..." }, { value 
 MOCK.check("menu as wide as its longest item", narrow.menu:GetWidth() == 180 + 16 + 2 * m
 	and narrow.items[2]:GetWidth() == 180 + 16)
 
--- Hovering a dropdown whose choice is cut off shows the whole choice in a tooltip.
+-- Hovering a dropdown whose choice is cut off shows the whole choice in a tooltip. The room is the button's width
+-- less the label's insets (100 - 8 - 24): the label itself reports the width of the text it draws, as the client
+-- did (a "Cognac" that fit showed the tooltip, 2026-11-28), a hair under S.TextWidth's rounded-up measure.
 local tipText
 local setText, show = GameTooltip.SetText, GameTooltip.Show
 GameTooltip.SetText = function(_, text) tipText = text end
 GameTooltip.Show = function() end
 narrow:SetText("Attunable (Character)")
-narrow.label.width = 60
+narrow.label.width = 67.6
 narrow.scripts.OnEnter(narrow)
 MOCK.check("cut-off choice in a tooltip", tipText == "Attunable (Character)")
 tipText = nil
 narrow:SetText("Fits")
+narrow.label.width = 39.4
 narrow.scripts.OnEnter(narrow)
 MOCK.check("no tooltip when the choice fits", tipText == nil)
 GameTooltip.SetText, GameTooltip.Show = setText, show
