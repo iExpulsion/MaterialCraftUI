@@ -50,6 +50,7 @@ local function Stub()
 		elseif k == "SetParent" then f = function(self, p) self.parent = p end
 		elseif k == "SetFrameStrata" then f = function(self, s) self.strata = s end
 		elseif k == "SetAlpha" then f = function(self, a) self.alpha = a end
+		elseif k == "SetBlendMode" then f = function(self, mode) self.blend = mode end
 		elseif k == "SetText" then f = function(self, v) self.text = v end
 		elseif k == "SetTextColor" then f = function(self, r, g, b) self.color = { r, g, b } end
 		elseif k == "SetFontObject" then f = function(self, font) self.fontObject = font end

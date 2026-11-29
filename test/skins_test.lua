@@ -67,22 +67,22 @@ b:Enable()
 b.scripts.OnEnable(b)
 MOCK.check("plate stays lowered across faces", b.platePiece == "button_normal" and p[1].point[5] == -1)
 
--- A Cognac scroll bar is the painted rail, wider than the 6px bar and centered on it with its caps kept, and the
--- gold capsule along the slider's own (invisible) thumb, dimmer at rest than hovered.
+-- A Cognac scroll bar is a faint flat track and the gold capsule along the slider's own (invisible) thumb, wider
+-- than the 6px bar, its pointed ends kept; hovering lights an added copy of the capsule.
 local sc = CreateFrame("ScrollFrame", "CognacTestScroll", parent)
 local sb = S.ScrollBar(sc, "CognacTestScroll")
-local rail, capsule, slot = sb.rail, sb.thumbParts, sb:GetThumbTexture()
-local _, railH = S.ArtSize("cognac", "scroll_track")
-MOCK.check("cognac rail", #rail == 3 and rail[1].width == 12 and rail[1].point[1] == "TOP" and rail[1].point[2] == sb
-	and rail[3].point[2] == sb and near(rail[1].height, 20 * 12 / 39)
-	and near(rail[1].coords[4] - rail[1].coords[3], (rail[2].coords[3] - rail[1].coords[3]))
-	and rail[1].texture == "Interface\\AddOns\\TestAddon\\UI\\Skins\\Cognac\\Cognac" and railH == 223)
-MOCK.check("cognac capsule", #capsule == 3 and capsule[1].width == 8 and capsule[1].point[2] == slot
-	and capsule[3].point[2] == slot and slot.alpha == 0 and slot.height == 40 and capsule[2].vertex[1] == 0.8)
+local capsule, glow, slot = sb.thumbParts, sb.thumbGlow, sb:GetThumbTexture()
+local cw, ch = S.ArtSize("cognac", "scroll_thumb")
+MOCK.check("cognac track flat", sb.track ~= nil and sb.rail == nil)
+MOCK.check("cognac capsule", #capsule == 3 and capsule[1].width == 10 and capsule[1].point[1] == "TOP"
+	and capsule[1].point[2] == slot and capsule[3].point[2] == slot and slot.alpha == 0 and slot.height == 40
+	and cw == 53 and ch == 118 and near(capsule[1].height, 26 * 10 / 53)
+	and capsule[1].texture == "Interface\\AddOns\\TestAddon\\UI\\Skins\\Cognac\\Cognac")
+MOCK.check("cognac capsule rests", glow[1].alpha == 0 and glow[2].alpha == 0 and glow[1].blend == "ADD")
 sb.scripts.OnEnter(sb)
-MOCK.check("cognac capsule lit", capsule[1].vertex[1] == 1 and capsule[3].vertex[1] == 1)
+MOCK.check("cognac capsule lit", glow[1].alpha == 0.35 and glow[3].alpha == 0.35)
 sb.scripts.OnLeave(sb)
-MOCK.check("cognac capsule rests", capsule[1].vertex[1] == 0.8)
+MOCK.check("cognac capsule rests again", glow[2].alpha == 0)
 
 -- Part of a piece maps through to the matching part of its atlas coordinates.
 local t, whole = parent:CreateTexture(), parent:CreateTexture()

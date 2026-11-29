@@ -23,7 +23,6 @@
     "check_diamond": { "sheet": "chrome", "rect": [632, 836, 751, 956], "trim": true, "draw": 0.24 },
     "divider_v": { "sheet": "chrome", "rect": [256, 512, 512, 768], "trim": true, "draw": 0.24 },
     "bezel": { "sheet": "chrome", "rect": [529, 530, 750, 751], "trim": true, "draw": 0.15 },
-    "scroll_track": { "sheet": "chrome", "rect": [620, 273, 659, 496], "draw": 0.31 },
-    "scroll_thumb": { "sheet": "chrome", "rect": [379, 869, 497, 922], "rotate": 90, "draw": 0.15 }
+    "scroll_thumb": { "sheet": "chrome", "rect": [379, 869, 497, 922], "rotate": 90, "draw": 0.19 }
   }
 }
