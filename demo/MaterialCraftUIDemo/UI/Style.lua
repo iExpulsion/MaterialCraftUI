@@ -1,4 +1,4 @@
--- Vendored from MaterialCraftUI v1.11.0-2-ga778ac7. Change it there, then run tools/sync_style.py.
+-- Vendored from MaterialCraftUI v1.11.0-4-g2b283e9. Change it there, then run tools/sync_style.py.
 -- MIT License, Copyright (c) 2026 Expulsion: https://github.com/iExpulsion/MaterialCraftUI
 -- MaterialCraftUI: a flat dark style kit for WoW 3.3.5 addons on Material 3 color roles: one accent color, 1px
 -- borders, state layers and a few button kinds. Each addon ships its own copy, listed in its .toc, and reads it
@@ -421,10 +421,11 @@ end
 -- A divider along one edge of a frame. kind: "rule" (default) under a title bar or a panel's header, "tabs" under a
 -- tab bar, which a skin with tab art can draw where it leaves out the other rules.
 function S.Rule(parent, where, kind)
-	local t, h = line(parent, kind or "rule", where)
+	local t, h, hang = line(parent, kind or "rule", where)
+	local y = where == "BOTTOM" and -(hang or 0) or hang or 0
 	t:SetHeight(h)
-	t:SetPoint(where .. "LEFT")
-	t:SetPoint(where .. "RIGHT")
+	t:SetPoint(where .. "LEFT", 0, y)
+	t:SetPoint(where .. "RIGHT", 0, y)
 	return t
 end
 
