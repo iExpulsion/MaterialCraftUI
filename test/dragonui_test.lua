@@ -72,7 +72,9 @@ bar:SetPoint("TOPLEFT", 10, -10)
 bar:SetHeight(36)
 local rule = S.Rule(bar, "BOTTOM")
 MOCK.check("rule is the rail", rule.height == 4 and rule.texture:find("ForeverUI"))
-MOCK.check("band meets the rule", near(ring.band, 28.5) and near(ring.tl[2].height, 28.5) and near(ring.tr[2].height, 28.5))
+MOCK.check("band meets the rule", near(ring.band, 32.5) and near(ring.tl[2].height, 32.5) and near(ring.tr[2].height, 32.5))
+-- The rail hangs below the bar, so the bar's middle is the band's.
+MOCK.check("rail below the bar", rule.point[1] == "BOTTOMRIGHT" and rule.point[3] == -4)
 -- A taller title bar stretches it further; a footer's rule leaves it alone.
 bar:SetHeight(46)
 bar.scripts.OnSizeChanged(bar)
@@ -80,7 +82,7 @@ local footer = CreateFrame("Frame", nil, win)
 footer:SetPoint("BOTTOMLEFT", 10, 10)
 footer:SetHeight(30)
 S.Rule(footer, "TOP")
-MOCK.check("band follows the bar", near(ring.band, 38.5))
+MOCK.check("band follows the bar", near(ring.band, 42.5))
 -- Other dividers are DragonUI's thin options divider, and a vertical one turns it on end.
 local divider, thickness = S.Divider(parent)
 MOCK.check("divider", thickness == 1 and shows(divider, "options_horizontaldivider"))
@@ -130,6 +132,9 @@ MOCK.check("disabled face", shows(b.face[2], "_128-redbutton-center-disabled") a
 local dd = S.Dropdown(parent, 140, function() end)
 MOCK.check("dropdown face", dd.drop and shows(dd.drop[1], "common-dropdown-c-button-slice-left")
 	and not dd.face[1].shown and dd.label.color[1] == 1 and dd.arrow.vertex[2] == 0.82)
+-- The body in the art, 48 of its 78 rows, is as tall as a red button's, 60 of 64.
+MOCK.check("dropdown as tall as a button", near(dd.drop[1].height * 48 / 78, dd:GetHeight() * 60 / 64)
+	and near(dd.drop[1].width / dd.drop[1].height, 12 / 39))
 dd.scripts.OnEnter(dd)
 MOCK.check("dropdown hover", shows(dd.drop[2], "common-dropdown-c-button-hover-1-slice-middle"))
 dd.scripts.OnLeave(dd)
@@ -204,6 +209,8 @@ pb:SetValue(1, 2)
 MOCK.check("progress gold", near(pb.fill.vertex[2], 0.82))
 pb:SetValue(2, 2)
 MOCK.check("progress complete", pb.fill.vertex[2] == S.colors.good[2])
+-- One too thin for a frame has a plain track.
+MOCK.check("progress track", pb.backdrop ~= nil and S.ProgressBar(parent, 100, 3).backdrop == nil)
 
 -- Its theme preview card builds.
 S.UseSkin("material")

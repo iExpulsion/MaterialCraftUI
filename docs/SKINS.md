@@ -90,7 +90,7 @@ run on every hover.
 | `button(b)`, `paintButton(b, enabled)` | `b.kind` (`"primary"`, `"secondary"`, `"ghost"`, `"danger"`, `"selected"`), `b.hovered`, `b.down`, `b.label`. |
 | `frame(f, role)` | `role`: `"window"` (a main window; keep its border inside `metrics.edge`), `"popup"` or `"menu"`. |
 | `well(f)` | A sunken area holding text or a list. |
-| `line(parent, kind, where)` | Returns a texture and its thickness. `kind`: `"rule"` (under a title bar or header), `"tabs"` (under a tab bar), `"header"` (under table headers), `"heading"` (beside a section heading). `where`: the edge it runs along, `"BOTTOM"` or `"TOP"`, when there is one. |
+| `line(parent, kind, where)` | Returns a texture, its thickness and, if it should sit outside the bar rather than along its inside edge, how far it hangs past that edge. `kind`: `"rule"` (under a title bar or header), `"tabs"` (under a tab bar), `"header"` (under table headers), `"heading"` (beside a section heading). `where`: the edge it runs along, `"BOTTOM"` or `"TOP"`, when there is one. |
 | `split(holder)` | Returns a width; a vertical divider between two panes. Without it, `line` stood on end. |
 | `sidebar(side)` | A navigation sidebar's background and edge. |
 | `highlight(f)` | The hover look for a clickable row, menu item or column heading. |

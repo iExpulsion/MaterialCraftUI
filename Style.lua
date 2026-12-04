@@ -419,10 +419,11 @@ end
 -- A divider along one edge of a frame. kind: "rule" (default) under a title bar or a panel's header, "tabs" under a
 -- tab bar, which a skin with tab art can draw where it leaves out the other rules.
 function S.Rule(parent, where, kind)
-	local t, h = line(parent, kind or "rule", where)
+	local t, h, hang = line(parent, kind or "rule", where)
+	local y = where == "BOTTOM" and -(hang or 0) or hang or 0
 	t:SetHeight(h)
-	t:SetPoint(where .. "LEFT")
-	t:SetPoint(where .. "RIGHT")
+	t:SetPoint(where .. "LEFT", 0, y)
+	t:SetPoint(where .. "RIGHT", 0, y)
 	return t
 end
 

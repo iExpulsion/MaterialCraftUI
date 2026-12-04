@@ -7,6 +7,11 @@
 - **Classic Tabs:** tabs sit side by side with a fill, their lines sharp, and the open one runs into the page, with the
   bar's line broken under it. They were squashed, spread apart and floating over an unbroken line. `S.Tab` takes the
   bar's rule as a third argument when it isn't on the tabs' parent.
+- **DragonUI Dropdowns:** as tall and wide as buttons. Their art is a third shadow, which now hangs outside.
+- **DragonUI Title Bars:** titles and buttons sit in the middle of the band, with its rail just below the bar. They sat
+  about 3 pixels low. A skin's `line` can return how far a rule hangs past its bar.
+- **DragonUI Progress Bars:** thin ones have a plain track. Their 1 pixel frames could swallow the inside, so an empty
+  bar looked full.
 
 ## 1.11.0
 
