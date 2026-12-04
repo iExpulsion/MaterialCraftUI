@@ -12,6 +12,7 @@
   about 3 pixels low. A skin's `line` can return how far a rule hangs past its bar.
 - **DragonUI Progress Bars:** thin ones have a plain track. Their 1 pixel frames could swallow the inside, so an empty
   bar looked full.
+- **Short Painted Frames:** a nine-slice's corners shrink to fit a frame too short for them, where they overlapped.
 
 ## 1.11.0
 

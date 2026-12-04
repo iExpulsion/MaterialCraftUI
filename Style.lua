@@ -370,7 +370,7 @@ function S.NineSlice(frame, layer, atlas, piece, cut, scale)
 		x, y = x or 0, y or 0
 		self.w, self.h, self.x, self.y = w, h, x, y
 		local pw, ph = S.ArtSize(atlas, self.piece)
-		local k = scale or h / ph
+		local k = math.min(scale or h / ph, h / (cuts[2] + cuts[4]))
 		local sx = { 0, cuts[1], pw - cuts[3], pw }
 		local sy = { 0, cuts[2], ph - cuts[4], ph }
 		local dl, dt, dr, db = cuts[1] * k, cuts[2] * k, cuts[3] * k, cuts[4] * k

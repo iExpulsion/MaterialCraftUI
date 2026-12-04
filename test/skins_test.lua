@@ -114,6 +114,12 @@ local well = CreateFrame("Frame")
 well:SetSize(200, 100)
 S.Well(well)
 MOCK.check("well card", well.backdrop == nil)
+-- Corners shrink to share a frame too short for both, and keep their size in one that isn't.
+local short = S.NineSlice(CreateFrame("Frame"), "BACKGROUND", "cognac", "card", 34, 26 / 34)
+short:Layout(200, 40)
+local shrunk = short.textures[1]:GetHeight() + short.textures[7]:GetHeight()
+short:Layout(200, 100)
+MOCK.check("short card corners", math.abs(shrunk - 40) < 0.01 and math.abs(short.textures[1]:GetHeight() - 26) < 0.01)
 -- A menu is the chamfered frame of the tooltip art, not a flat panel, and its rows sit inside its rim.
 local menu = CreateFrame("Frame")
 menu:SetSize(160, 120)
