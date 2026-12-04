@@ -238,6 +238,8 @@ To keep layouts working in every skin, build windows with the skin-aware helpers
   extra padding a well's frame needs, `S.metrics.menuInset` how far in from a menu's edges its rows sit, and
   `S.metrics.tabPad` the room either side of a tab's label.
 - `S.Well(frame)`: a sunken area holding text or a list, such as the surround of a multi-line text box.
+- `S.Field(frame)`: a one-line text field's look on a frame of your own, such as one behind an edit box `S.Input`
+  didn't make. `frame:SetFocused(on)` paints it as being typed in.
 - `S.Sidebar(frame)`: a navigation sidebar's background and dividing edge.
 - `S.NavEntry(button, text)`: a sidebar entry with its label as `button.label`. `button:SetSelected(on)` repaints it.
 - `S.Tab(button, text)`: a tab in a tab bar, with its label as `button.label`. `button:SetSelected(on)` repaints

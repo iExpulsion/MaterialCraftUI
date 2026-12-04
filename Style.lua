@@ -1230,6 +1230,19 @@ function S.Well(frame)
 	return frame
 end
 
+-- A one-line text field's look on a frame of your own, such as one behind an edit box S.Input didn't make.
+-- frame:SetFocused(on) paints it as being typed in.
+function S.Field(frame)
+	frame.skin = skin
+	skin.input(frame, false)
+	function frame:SetFocused(on)
+		self.focused = on and true or false
+		self.skin.paintInput(self)
+	end
+	frame:SetFocused(false)
+	return frame
+end
+
 -- The background of a window's navigation sidebar, with its dividing edge on the right.
 function S.Sidebar(side)
 	skin.sidebar(side)

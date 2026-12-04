@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Fields on Your Own Frames:** `S.Field(frame)` draws the skin's one-line text field on any frame, for edit boxes
+  `S.Input` didn't make, with `frame:SetFocused(on)` for its focused look.
+
 ## 1.11.0
 
 - **DragonUI Skin:** a skin matching the DragonUI addon, drawn from DragonUI's own art: metal-framed windows on

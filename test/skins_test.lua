@@ -162,6 +162,11 @@ local e = S.Input(parent, nil, 200, "Search")
 MOCK.check("input slices", #e.slices == 3 and e.backdrop == nil)
 e:SetFocus()
 MOCK.check("input focus tint", e.slices[1].vertex[3] < 1)
+-- The same plate can go on a frame that isn't an S.Input, with its focused look on request.
+local field = S.Field(CreateFrame("Frame"))
+MOCK.check("field at rest", #field.slices == 3 and field.backdrop == nil and field.slices[1].vertex[3] == 1)
+field:SetFocused(true)
+MOCK.check("field focused", field.slices[1].vertex[3] < 1)
 local tall = S.Input(parent, nil, 200, "Notes", 200, 3)
 MOCK.check("tall input card", tall.backdrop == nil and tall.card ~= nil and tall.slices == nil)
 -- Its text and height make room for the card's frame.
