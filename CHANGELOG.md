@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.12.0
 
 - **Fields on Your Own Frames:** `S.Field(frame)` draws the skin's one-line text field on any frame, for edit boxes
   `S.Input` didn't make, with `frame:SetFocused(on)` for its focused look.
