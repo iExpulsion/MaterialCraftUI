@@ -4,6 +4,9 @@
 
 - **Fields on Your Own Frames:** `S.Field(frame)` draws the skin's one-line text field on any frame, for edit boxes
   `S.Input` didn't make, with `frame:SetFocused(on)` for its focused look.
+- **Classic Tabs:** tabs sit side by side with a fill, their lines sharp, and the open one runs into the page, with the
+  bar's line broken under it. They were squashed, spread apart and floating over an unbroken line. `S.Tab` takes the
+  bar's rule as a third argument when it isn't on the tabs' parent.
 
 ## 1.11.0
 

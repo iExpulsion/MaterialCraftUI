@@ -15,9 +15,8 @@ MOCK.check("dialog frame", win.backdrop.bgFile:find("UI%-DialogBox%-Background")
 -- Black over the see-through dialog background, heavier on a popup, which sits over a window.
 local pop = S.Frame(CreateFrame("Frame"), "popup")
 MOCK.check("dialog fill", win.fill.vertex[4] == 0.5 and pop.fill.vertex[4] == 0.8)
--- Tabs get room for the tab art's caps, and the rule under a tab bar is drawn where the title bar's isn't.
-MOCK.check("tab padding", S.metrics.tabPad == 20)
-MOCK.check("tab bar rule", S.Rule(parent, "BOTTOM", "tabs").shown and not S.Rule(parent, "BOTTOM").shown)
+-- The rule under a tab bar is drawn where the title bar's isn't.
+MOCK.check("tab bar rule", S.Rule(parent, "BOTTOM", "tabs").left.shown and not S.Rule(parent, "BOTTOM").shown)
 -- A menu and a well are tooltip-bordered.
 MOCK.check("tooltip menu", S.Frame(CreateFrame("Frame"), "menu").backdrop.edgeFile:find("UI%-Tooltip%-Border"))
 MOCK.check("tooltip well", S.Well(CreateFrame("Frame")).backdrop.edgeFile:find("UI%-Tooltip%-Border"))
@@ -37,16 +36,34 @@ local seg = S.Button(parent, "On", "secondary", 80)
 seg:SetKind("selected")
 MOCK.check("selected pushed", seg.face.parts[1].texture == "Interface\\Buttons\\UI-Panel-Button-Down" and seg.label.color[2] == 1)
 
--- A tab is the Interface Options tab art along its bottom: the active one while selected, the inactive otherwise.
-local tabB = CreateFrame("Button", nil, parent)
-tabB:SetHeight(32)
-S.Tab(tabB, "Actions")
-MOCK.check("tab inactive", tabB.inactive.parts[1].shown and not tabB.active.parts[1].shown
-	and tabB.inactive.parts[1].texture:find("InActiveTab") and tabB.inactive.parts[1].height == 24
-	and tabB.label.point[3] == -7)
+-- A tab is the Interface Options tab art along its bottom at the art's own size, lower and darker until it's selected.
+local bar = CreateFrame("Frame", nil, parent)
+local rule = S.Rule(bar, "BOTTOM", "tabs")
+local function newTab(text, ...)
+	local b = CreateFrame("Button", nil, bar)
+	b:SetHeight(32)
+	return S.Tab(b, text, ...)
+end
+local tabB, other = newTab("Actions"), newTab("Keys")
+local art = tabB.parts[1]
+MOCK.check("tab inactive", art.texture:find("UI%-OptionsFrame%-ActiveTab") and art.height == 21 and art.vertex[1] < 1
+	and tabB.label.point[3] == -5)
+MOCK.check("tab art unscaled", (art.coords[2] - art.coords[1]) * 128 == art.width
+	and (art.coords[4] - art.coords[3]) * 32 == art.height)
+MOCK.check("rule whole", rule.left.point[2] == rule and not rule.right.shown)
 tabB:SetSelected(true)
-MOCK.check("tab active", tabB.active.parts[2].shown and not tabB.inactive.parts[2].shown
-	and tabB.active.parts[2].texture:find("UI%-OptionsFrame%-ActiveTab") and tabB.label.point[3] == -4)
+MOCK.check("tab active", art.height == 24 and art.vertex[1] == 1 and tabB.label.point[3] == -4)
+-- The selected tab breaks the rule under it, whichever order the tabs are repainted in.
+MOCK.check("rule broken", rule.left.point[2] == tabB and rule.right.point[2] == tabB and rule.right.shown)
+other:SetSelected(true)
+tabB:SetSelected(false)
+MOCK.check("rule follows the selection", rule.left.point[2] == other and rule.right.point[2] == other and rule.right.shown)
+other:SetSelected(false)
+MOCK.check("rule whole again", rule.left.point[2] == rule and not rule.right.shown)
+-- A tab can break a rule on another frame.
+local far = S.Rule(CreateFrame("Frame"), "BOTTOM", "tabs")
+newTab("Far", far):SetSelected(true)
+MOCK.check("rule elsewhere", far.right.shown and not rule.right.shown)
 
 -- A navigation entry lights the quest log highlight in gold while selected.
 local nav = S.NavEntry(CreateFrame("Button", nil, parent), "Page")

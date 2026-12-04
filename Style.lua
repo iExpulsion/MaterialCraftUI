@@ -1299,8 +1299,10 @@ end
 
 -- A tab in a tab bar: its label (b.label, in the "normal" size, S.metrics.tabPad in from its left) and the skin's
 -- hover and selected look, in a button the caller has given its height. b:SetSelected(on) repaints it. The caller
--- sizes the tabs (tabPad either side of the label), places them, and draws the bar's S.Rule of kind "tabs".
-function S.Tab(b, text)
+-- sizes the tabs (tabPad either side of the label), places them, and draws the bar's S.Rule of kind "tabs". A skin
+-- whose open tab breaks that rule finds it on the tab's parent; pass rule when it's on another frame.
+function S.Tab(b, text, rule)
+	b.rule = rule
 	b.label = S.Text(b, "normal")
 	b.label:SetPoint("LEFT", S.metrics.tabPad, 0)
 	b.label:SetText(text)

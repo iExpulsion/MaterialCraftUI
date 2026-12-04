@@ -242,10 +242,11 @@ To keep layouts working in every skin, build windows with the skin-aware helpers
   didn't make. `frame:SetFocused(on)` paints it as being typed in.
 - `S.Sidebar(frame)`: a navigation sidebar's background and dividing edge.
 - `S.NavEntry(button, text)`: a sidebar entry with its label as `button.label`. `button:SetSelected(on)` repaints it.
-- `S.Tab(button, text)`: a tab in a tab bar, with its label as `button.label`. `button:SetSelected(on)` repaints
+- `S.Tab(button, text, rule)`: a tab in a tab bar, with its label as `button.label`. `button:SetSelected(on)` repaints
   it: Material's accent underline, Cognac's teal chip, or Classic's Interface Options tab art. Give the button its
   height first; you size each tab to its label plus `S.metrics.tabPad` either side, place them, and draw the
-  bar's `S.Rule(bar, "BOTTOM", "tabs")`.
+  bar's `S.Rule(bar, "BOTTOM", "tabs")`. Classic's selected tab breaks that rule so it opens into the page, and finds
+  it on the tabs' parent; pass `rule` only when it's on another frame.
 - `S.Highlight(frame)`: the hover look for a clickable row, menu item or column heading.
 
 **Classic** is the default UI's own look: dialog-box windows, red panel buttons, gold text, tooltip-bordered menus
