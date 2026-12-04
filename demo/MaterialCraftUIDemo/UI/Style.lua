@@ -1,4 +1,4 @@
--- Vendored from MaterialCraftUI v1.11.0-4-g2b283e9. Change it there, then run tools/sync_style.py.
+-- Vendored from MaterialCraftUI v1.11.0-6-g684bf03. Change it there, then run tools/sync_style.py.
 -- MIT License, Copyright (c) 2026 Expulsion: https://github.com/iExpulsion/MaterialCraftUI
 -- MaterialCraftUI: a flat dark style kit for WoW 3.3.5 addons on Material 3 color roles: one accent color, 1px
 -- borders, state layers and a few button kinds. Each addon ships its own copy, listed in its .toc, and reads it
@@ -372,7 +372,7 @@ function S.NineSlice(frame, layer, atlas, piece, cut, scale)
 		x, y = x or 0, y or 0
 		self.w, self.h, self.x, self.y = w, h, x, y
 		local pw, ph = S.ArtSize(atlas, self.piece)
-		local k = scale or h / ph
+		local k = math.min(scale or h / ph, h / (cuts[2] + cuts[4]))
 		local sx = { 0, cuts[1], pw - cuts[3], pw }
 		local sy = { 0, cuts[2], ph - cuts[4], ph }
 		local dl, dt, dr, db = cuts[1] * k, cuts[2] * k, cuts[3] * k, cuts[4] * k

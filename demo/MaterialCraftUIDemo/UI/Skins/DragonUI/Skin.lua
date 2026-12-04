@@ -1,4 +1,4 @@
--- Vendored from MaterialCraftUI v1.11.0-4-g2b283e9. Change it there, then run tools/sync_style.py.
+-- Vendored from MaterialCraftUI v1.11.0-6-g684bf03. Change it there, then run tools/sync_style.py.
 -- MIT License, Copyright (c) 2026 Expulsion: https://github.com/iExpulsion/MaterialCraftUI
 -- DragonUI: the metal-framed windows, red buttons and minimal controls of the DragonUI addon, drawn from the art
 -- DragonUI installs (its ForeverUI atlas), so there's no art in this folder. It registers only when DragonUI is
