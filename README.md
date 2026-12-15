@@ -370,6 +370,11 @@ stack:Layout()
 
 ### Controls
 
+Every tooltip a control takes (`tooltip`, `tooltipText`, an option's or column's `tooltip`) is plain text, one
+wrapped paragraph, or `{ title, text, warning }`: the title in white, the text under it in gray and the warning in
+the warning color, each part optional. `S.ShowTip(owner, anchor, tip)` shows either form on GameTooltip for your own
+frames.
+
 - `S.Button(parent, label, kind, width, onClick, tooltip, template)`: kinds are `primary` (filled, one per view),
   `secondary` (tonal, the default), `ghost` (text only), `danger`, and `selected` (the chosen half of a segmented
   button). Methods: `SetText` (keeps the width), `SetLabel` (grows to fit), `SetKind`. With a secure `template`,

@@ -619,6 +619,32 @@ local function paint(b)
 	b.skin.paintButton(b, b:IsEnabled() == 1 or b:IsEnabled() == true)
 end
 
+-- Shows a tooltip on GameTooltip. tip is plain text (one wrapped paragraph) or { title, text, warning }: the title in
+-- white, the text under it in gray and the warning in the warning color, each optional. Every control's tooltip in
+-- the kit takes either form.
+local function tipLine(empty, text, r, g, b)
+	local shown = text ~= nil and text ~= ""
+	if shown and empty then
+		GameTooltip:SetText(text, r, g, b, 1, true)
+	elseif shown then
+		GameTooltip:AddLine(text, r, g, b, true)
+	end
+	return empty and not shown
+end
+
+function S.ShowTip(owner, anchor, tip)
+	GameTooltip:SetOwner(owner, anchor or "ANCHOR_TOP")
+	if type(tip) == "table" then
+		local warn = S.colors.warn or { 1, 0.7, 0.2 }
+		local empty = tipLine(true, tip.title, 1, 1, 1)
+		empty = tipLine(empty, tip.text, 0.8, 0.8, 0.8)
+		tipLine(empty, tip.warning, warn[1], warn[2], warn[3])
+	else
+		GameTooltip:SetText(tip, nil, nil, nil, nil, true)
+	end
+	GameTooltip:Show()
+end
+
 -- `template` makes it from a frame template; a secure one keeps the template's own click handler, so onClick is
 -- left unset (hook OnClick instead).
 function S.Button(parent, label, kind, width, onClick, tooltip, template)
@@ -645,9 +671,7 @@ function S.Button(parent, label, kind, width, onClick, tooltip, template)
 		self.hovered = true
 		paint(self)
 		if self.tooltipText then
-			GameTooltip:SetOwner(self, "ANCHOR_TOP")
-			GameTooltip:SetText(self.tooltipText, nil, nil, nil, nil, true)
-			GameTooltip:Show()
+			S.ShowTip(self, "ANCHOR_TOP", self.tooltipText)
 		end
 	end)
 	b:SetScript("OnLeave", function(self)
@@ -697,9 +721,7 @@ function S.Check(parent, size, onClick)
 		self.hovered = true
 		paintCheck(self)
 		if self.tooltipText then
-			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-			GameTooltip:SetText(self.tooltipText, nil, nil, nil, nil, true)
-			GameTooltip:Show()
+			S.ShowTip(self, "ANCHOR_RIGHT", self.tooltipText)
 		end
 	end)
 	b:SetScript("OnLeave", function(self)
@@ -771,9 +793,7 @@ function S.Slider(parent, width, min, max, step, onChange, format)
 		self.hovered = true
 		paintSlider(self)
 		if self.tooltipText then
-			GameTooltip:SetOwner(self, "ANCHOR_TOP")
-			GameTooltip:SetText(self.tooltipText, nil, nil, nil, nil, true)
-			GameTooltip:Show()
+			S.ShowTip(self, "ANCHOR_TOP", self.tooltipText)
 		end
 	end)
 	s:SetScript("OnLeave", function(self)
@@ -1013,9 +1033,7 @@ function S.Dropdown(parent, width, onSelect)
 					if it.preview then
 						showPreview(menu, it.preview())
 					elseif it.tooltip then
-						GameTooltip:SetOwner(it, "ANCHOR_RIGHT")
-						GameTooltip:SetText(it.tooltip, nil, nil, nil, nil, true)
-						GameTooltip:Show()
+						S.ShowTip(it, "ANCHOR_RIGHT", it.tooltip)
 					end
 				end)
 				item:SetScript("OnLeave", function()
@@ -1106,9 +1124,7 @@ function S.ContextMenu()
 			end)
 			it:SetScript("OnEnter", function(self)
 				if self.tooltip then
-					GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-					GameTooltip:SetText(self.tooltip, nil, nil, nil, nil, true)
-					GameTooltip:Show()
+					S.ShowTip(self, "ANCHOR_RIGHT", self.tooltip)
 				end
 			end)
 			it:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -1726,9 +1742,7 @@ function Table.New(parent, name, width, height, opts)
 		end
 		if col.tooltip then
 			h:SetScript("OnEnter", function()
-				GameTooltip:SetOwner(h, "ANCHOR_TOP")
-				GameTooltip:SetText(col.tooltip, nil, nil, nil, nil, true)
-				GameTooltip:Show()
+				S.ShowTip(h, "ANCHOR_TOP", col.tooltip)
 			end)
 			h:SetScript("OnLeave", function() GameTooltip:Hide() end)
 		end
@@ -2011,9 +2025,7 @@ local function listRow(self, parent)
 	row.remove:SetScript("OnClick", function() if row.onRemove then row.onRemove(row) end end)
 	row.remove:SetScript("OnEnter", function(b)
 		b.label:SetTextColor(unpack(S.colors.bad))
-		GameTooltip:SetOwner(b, "ANCHOR_RIGHT")
-		GameTooltip:SetText(row.removeTip or "Remove", nil, nil, nil, nil, true)
-		GameTooltip:Show()
+		S.ShowTip(b, "ANCHOR_RIGHT", row.removeTip or "Remove")
 	end)
 	row.remove:SetScript("OnLeave", function(b)
 		b.label:SetTextColor(unpack(S.colors.muted))

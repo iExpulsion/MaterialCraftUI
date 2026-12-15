@@ -249,3 +249,26 @@ local iconNav = S.NavEntry(CreateFrame("Button", nil, navParent), "Page", "Inter
 MOCK.check("nav icon placed", iconNav.icon.texture == "Interface\\Icons\\Spell_Test" and iconNav.icon.width == 18
 	and plainNav.icon == nil)
 MOCK.check("nav label moved past the icon", select(2, iconNav.label:GetPoint()) > select(2, iconNav.icon:GetPoint()))
+
+-- A tooltip is plain text, or a title, a description and a warning, each on its own line and color; any part can
+-- be left out. Buttons take either form.
+do
+	local shown, lines = GameTooltip, {}
+	GameTooltip = {
+		SetOwner = function() for i = #lines, 1, -1 do lines[i] = nil end end,
+		SetText = function(_, text, r) lines[#lines + 1] = { text, r } end,
+		AddLine = function(_, text, r) lines[#lines + 1] = { text, r } end,
+		Show = function() end, Hide = function() end,
+	}
+	S.ShowTip(parent, nil, "Plain words.")
+	MOCK.check("plain tooltip", #lines == 1 and lines[1][1] == "Plain words.")
+	S.ShowTip(parent, nil, { title = "Title", text = "What it does.", warning = "Careful." })
+	MOCK.check("three-part tooltip", #lines == 3 and lines[1][1] == "Title" and lines[1][2] == 1
+		and lines[2][1] == "What it does." and lines[3][1] == "Careful." and lines[3][2] == S.colors.warn[1])
+	S.ShowTip(parent, nil, { text = "Only a description." })
+	MOCK.check("a missing title leaves no blank line", #lines == 1 and lines[1][1] == "Only a description.")
+	local tipped = S.Button(parent, "Go", "secondary", 80, nil, { title = "Go", text = "Goes." })
+	tipped.scripts.OnEnter(tipped)
+	MOCK.check("button shows a three-part tooltip", #lines == 2 and lines[2][1] == "Goes.")
+	GameTooltip = shown
+end
