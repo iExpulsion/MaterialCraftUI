@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0
+
+- **Three-Part Tooltips:** every tooltip a control takes (`tooltip`, `tooltipText`, an option's or column's
+  `tooltip`) can be plain text or `{ title, text, warning }`: the title in white, the text under it in gray and the
+  warning in the warning color, each part optional. Plain text works as before.
+- **`S.ShowTip(owner, anchor, tip)`:** shows either form on GameTooltip, for tooltips on your own frames.
+
 ## 1.12.0
 
 - **Fields on Your Own Frames:** `S.Field(frame)` draws the skin's one-line text field on any frame, for edit boxes
