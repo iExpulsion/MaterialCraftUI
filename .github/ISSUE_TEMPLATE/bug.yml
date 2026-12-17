@@ -1,0 +1,39 @@
+name: Bug Report
+description: "Something MaterialCraftUI draws or does wrong: a widget, a skin, a theme or an error."
+labels: [Bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: MaterialCraftUI Version
+      description: From the first line of your copy of `Style.lua` ("Vendored from MaterialCraftUI v1.11.0").
+    validations:
+      required: true
+  - type: input
+    id: skin
+    attributes:
+      label: Skin
+      description: The skin it happens under (Material, Classic, Cognac, Material Glass, DragonUI or another), and other UI addons loaded, such as ElvUI.
+  - type: input
+    id: addon
+    attributes:
+      label: Addon
+      description: The addon it showed up in, if it isn't your own.
+  - type: textarea
+    id: what
+    attributes:
+      label: What Happened
+      description: What you saw, and what you expected instead. A few lines of code that show it help most.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Lua Error
+      description: The full error text, if there was one.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here.
