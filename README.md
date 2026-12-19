@@ -1,5 +1,7 @@
 # MaterialCraftUI
 
+![MaterialCraftUI: Material 3 windows for your addon](docs/images/promo.svg)
+
 A flat dark style kit for World of Warcraft 3.3.5a (Wrath of the Lich King) addons, built on
 [Material 3](https://m3.material.io/) color roles. It gives you surfaces, one accent color, 1px borders, hover
 and press states, and Material's filled, tonal and text buttons.
