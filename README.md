@@ -487,6 +487,10 @@ py -m pip install lupa
 py -I -X utf8 test/run.py
 ```
 
+## Support
+
+MaterialCraftUI is free. If it saves you time, you can [sponsor its development](https://github.com/sponsors/iExpulsion).
+
 ## License
 
 The code is [MIT](LICENSE). The Cognac art in `art/cognac` and `Skins/Cognac` is from
