@@ -370,6 +370,45 @@ note:SetText(text)
 stack:Layout()
 ```
 
+### Flexible Layouts
+
+`S.Flex(opts)` is a row or column that shares out the room it's given, for windows that can be resized:
+
+- `opts`: `column` for top to bottom instead of left to right, `gap` between items (`S.GAP` by default) and `pad`
+  around them all (none by default).
+- `flex:Add(item, opts)` adds a frame, a region, an `S.Table`, an `S.List` or another `S.Flex`, and returns it. Leave
+  the item out (`nil`) for an empty space. `size` is its length along the row; `share` gives it a part of the spare
+  room instead (2 gets twice what 1 does), never less than `min`. With neither it keeps its own length. Across the row
+  it takes the whole height, unless `align` (`"start"`, `"center"` or `"end"`) keeps its own or `cross` sets one.
+  `gap` overrides the gap before it.
+- `flex:Fill(frame, width, height)` lays it out in a frame and follows that frame's size from then on. Pass the size
+  if the frame doesn't have one yet.
+- `flex:Layout()` lays it out again. Call it after showing, hiding or resizing an item; hidden items take no room.
+
+It places each item by its top left corner, so don't anchor the items yourself. It doesn't wrap items onto more lines.
+For text that wraps, use `S.Stack`.
+
+`S.Sizer(window, opts)` puts a corner on a window to drag it to a new size, and returns it:
+
+- `opts.limits()` returns the least width and height, then the most, and is asked as each drag starts.
+- `opts.onStop(width, height)` gets the size the window was left at. `opts.onStart()`, `opts.onReset()` (a
+  right-click) and `tooltip` are optional.
+- `sizer:Stop()` ends a drag early. Hiding the window ends it too.
+
+Sizes are the whole window's, with the skin's border.
+
+```lua
+local lists = S.Flex()
+lists:Add(categories, { size = 168 })
+lists:Add(items, { share = 1 })
+local page = S.Flex({ column = true, pad = S.PAD })
+page:Add(search, { align = "start" })
+page:Add(lists, { share = 1 })
+page:Fill(content)
+
+S.Sizer(window, { limits = function() return 700, 460, 1400, 900 end })
+```
+
 ### Controls
 
 Every tooltip a control takes (`tooltip`, `tooltipText`, an option's or column's `tooltip`) is plain text, one
@@ -445,7 +484,8 @@ items, in an `S.Well`, with sortable column headers, a thin scroll bar and the m
 - `opts.onMove(from, to)`: rows can be dragged to reorder, through `S.Reorder` below. `from` and `to` are item
   indexes, `to` as it is after the move; the table only reports it, so move the item and call `SetItems` again.
 - Methods: `SetItems(items, emptyText, keepScroll)`, `Redraw`, `ScrollTo`, `SetSort`, `SetColumnShown`,
-  `SetColumnLabel`, `Show` and `Hide`.
+  `SetColumnLabel`, `SetSize(width, height)` (more or fewer rows, and the stretch column takes the change in width),
+  `Show` and `Hide`.
 
 ### Drag to Reorder
 

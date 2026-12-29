@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **`S.Flex(opts)`:** rows and columns that share out the room they're given by fixed sizes and shares, and follow
+  their frame when it's resized.
+- **`S.Sizer(window, opts)`:** a corner to drag a window to a new size, with limits and a right-click to reset.
+- **Resizable Tables and Lists:** `S.Table` and `S.List` have `SetSize(width, height)`. A taller table shows more rows.
+
 ## 1.14.0
 
 - **Collapsible Table Groups:** `S.Table` group headers can show an arrow for whether the group is folded
