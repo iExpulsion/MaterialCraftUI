@@ -1,4 +1,4 @@
--- Vendored from MaterialCraftUI v1.14.0-3-g1ab22f0. Change it there, then run tools/sync_style.py.
+-- Vendored from MaterialCraftUI v1.14.0-5-gbc932c7. Change it there, then run tools/sync_style.py.
 -- MIT License, Copyright (c) 2026 Expulsion: https://github.com/iExpulsion/MaterialCraftUI
 -- MaterialCraftUI: a flat dark style kit for WoW 3.3.5 addons on Material 3 color roles: one accent color, 1px
 -- borders, state layers and a few button kinds. Each addon ships its own copy, listed in its .toc, and reads it
@@ -1265,13 +1265,18 @@ function S.Popover(parent, label, width, opts)
 	S.TrackPopup(pop)
 	b.popover, b.rows, b.labels = pop, {}, {}
 
+	local function move(control, to)
+		control:SetParent(to)
+		control:SetFrameStrata(to:GetFrameStrata())
+		control:SetFrameLevel(to:GetFrameLevel() + 1)
+	end
 	function b:Take(rows)
 		self.rows = rows
-		for _, row in ipairs(rows) do row[1]:SetParent(pop) end
+		for _, row in ipairs(rows) do move(row[1], pop) end
 	end
 	function b:Give(to)
 		pop:Hide()
-		for _, row in ipairs(self.rows) do row[1]:SetParent(to) end
+		for _, row in ipairs(self.rows) do move(row[1], to) end
 		self.rows = {}
 	end
 
