@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.15.0
 
 - **`S.Flex(opts)`:** rows and columns that share out the room they're given by fixed sizes and shares, and follow
   their frame when it's resized.
