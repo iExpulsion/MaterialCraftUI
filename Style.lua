@@ -1263,13 +1263,18 @@ function S.Popover(parent, label, width, opts)
 	S.TrackPopup(pop)
 	b.popover, b.rows, b.labels = pop, {}, {}
 
+	local function move(control, to)
+		control:SetParent(to)
+		control:SetFrameStrata(to:GetFrameStrata())
+		control:SetFrameLevel(to:GetFrameLevel() + 1)
+	end
 	function b:Take(rows)
 		self.rows = rows
-		for _, row in ipairs(rows) do row[1]:SetParent(pop) end
+		for _, row in ipairs(rows) do move(row[1], pop) end
 	end
 	function b:Give(to)
 		pop:Hide()
-		for _, row in ipairs(self.rows) do row[1]:SetParent(to) end
+		for _, row in ipairs(self.rows) do move(row[1], to) end
 		self.rows = {}
 	end
 
