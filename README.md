@@ -383,6 +383,8 @@ stack:Layout()
   `gap` overrides the gap before it.
 - `flex:Fill(frame, width, height)` lays it out in a frame and follows that frame's size from then on. Pass the size
   if the frame doesn't have one yet.
+- `flex:Place(frame, width, height)` lays it out in a frame once, without following it, for a view that swaps between
+  several layouts.
 - `flex:Layout()` lays it out again. Call it after showing, hiding or resizing an item; hidden items take no room.
 
 It places each item by its top left corner, so don't anchor the items yourself. It doesn't wrap items onto more lines.
@@ -420,6 +422,10 @@ frames.
   `secondary` (tonal, the default), `ghost` (text only), `danger`, and `selected` (the chosen half of a segmented
   button). Methods: `SetText` (keeps the width), `SetLabel` (grows to fit), `SetKind`. With a secure `template`,
   `onClick` is ignored and the template's own click handler stays.
+- `S.Popover(parent, label, width, opts)`: a button that opens a small panel of controls, for ones a narrow window has
+  no room to show. `:Take({ { control, label = text, own = bool } })` moves controls into it (each fills the width
+  unless `own` keeps its size), and `:Give(parent)` moves them back for you to place again. Dropdowns work inside it.
+  `opts`: `tooltip`, `menuWidth` (220).
 - `S.AddArrow(button)`: adds a dropdown arrow and left-aligns the label, for buttons that open a list.
 - `S.Check(parent, size, onClick)`: a square checkbox with `SetChecked` and `SetEnabled`, `S.CHECK_H` (18) square
   unless `size` says otherwise. Set `tooltipText` for a tooltip.

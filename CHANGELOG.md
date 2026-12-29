@@ -5,6 +5,10 @@
 - **`S.Flex(opts)`:** rows and columns that share out the room they're given by fixed sizes and shares, and follow
   their frame when it's resized.
 - **`S.Sizer(window, opts)`:** a corner to drag a window to a new size, with limits and a right-click to reset.
+- **`S.Popover(parent, label, width, opts)`:** a button that opens a small panel of controls, such as filters a narrow
+  window has no room to show. It takes controls over and gives them back.
+- **Compact Title Bar Settings:** `controls.SetCompact(true)` puts Theme, Size and Snap to Pixels behind one Settings
+  button.
 - **Resizable Tables and Lists:** `S.Table` and `S.List` have `SetSize(width, height)`. A taller table shows more rows.
 
 ## 1.14.0
