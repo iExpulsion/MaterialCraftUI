@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Collapsible Table Groups:** `S.Table` group headers can show an arrow for whether the group is folded
+  (`opts.collapsed(item)`) and text on their right, such as a count (`opts.headerStatus(item)`).
+- **Indented Table Rows:** `opts.indent(item)` moves a row's name, icon and checkbox in, for rows under another.
+- **Checkboxes Before Names:** a table whose first column is a `check` one puts its icons in the column after it.
+- **Column Labels:** a column that can't be sorted no longer keeps room for the sort arrow, so a right-aligned label
+  lines up with its cells.
+
 ## 1.13.0
 
 - **Three-Part Tooltips:** every tooltip a control takes (`tooltip`, `tooltipText`, an option's or column's

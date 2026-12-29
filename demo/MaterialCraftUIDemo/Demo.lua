@@ -680,10 +680,12 @@ function PAGE.Groups(page)
 	local function refresh()
 		local rows = {}
 		for _, group in ipairs(GROUPS) do
-			rows[#rows + 1] = { header = group.name .. (collapsed[group] and " (Folded)" or ""), group = group }
-			if not collapsed[group] then
-				for _, item in ipairs(ITEMS) do
-					if group.slots[item[3]] then rows[#rows + 1] = item end
+			local head = { header = group.name, group = group, count = 0 }
+			rows[#rows + 1] = head
+			for _, item in ipairs(ITEMS) do
+				if group.slots[item[3]] then
+					head.count = head.count + 1
+					if not collapsed[group] then rows[#rows + 1] = item end
 				end
 			end
 		end
@@ -703,6 +705,8 @@ function PAGE.Groups(page)
 		end,
 		header = function(item) return item.header end,
 		headerColor = function(item) return S.colors[item.group.hue] end,
+		headerStatus = function(item) return tostring(item.count) end,
+		collapsed = function(item) return collapsed[item.group] end,
 		headerClicks = true,
 		stickyHeaders = true,
 		onClick = function(item)

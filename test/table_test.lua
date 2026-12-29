@@ -294,3 +294,38 @@ boxed:SetColumnShown("ask", false)
 MOCK.check("hidden column hides its boxes", not box2.shown)
 boxed:SetColumnShown("ask", true)
 MOCK.check("shown again", box2.shown)
+
+-- Group headers with an arrow and a count, and rows indented under another: the arrow points right when the group is
+-- folded, the count sits on the right, and an indent moves the checkbox, icon and name together.
+local folded = {}
+local tree = S.Table.New(UIParent, nil, 300, 200, {
+	columns = { { key = "on", label = "", width = 26, sortable = false, check = true },
+		{ key = "n", label = "Name", width = 100, stretch = true, sortable = false },
+		{ key = "r", label = "Rank", width = 90, justify = "RIGHT", sortable = false } },
+	cell = function(item, key) return key == "n" and item.n or "" end,
+	icons = true, icon = function(item) return item.tex end,
+	header = function(item) return item.head end,
+	headerStatus = function(item) return item.count end,
+	collapsed = function(item) return folded[item.head] end,
+	indent = function(item) return item.indent end,
+	checked = function(item) return item.on end,
+})
+local treeItems = { { head = "Group", count = "1 / 2" }, { n = "Set" }, { n = "In Set", tex = "x", on = true, indent = 12 },
+	{ n = "Loose", tex = "x", on = false } }
+tree:SetItems(treeItems)
+local nameX = tree.columns[2].x + 6
+MOCK.check("header count and open arrow", tree.rows[1].headerStatus.shown and tree.rows[1].headerStatus.text == "1 / 2"
+	and tree.rows[1].fold.shown and #tree.rows[1].fold.coords == 4)
+MOCK.check("no count or arrow on rows", not tree.rows[2].headerStatus.shown and not tree.rows[2].fold.shown)
+MOCK.check("no icon, name at the icon's place", tree.rows[2].cells[2].point[4] == nameX and not tree.rows[2].icon.shown)
+MOCK.check("indent moves box, icon and name", tree.rows[3].checks[1].point[4] == 6 + 12
+	and tree.rows[3].icon.point[4] == nameX + 12 and tree.rows[3].cells[2].point[4] == nameX + 12 + 20)
+MOCK.check("no indent", tree.rows[4].checks[1].point[4] == 6 and tree.rows[4].cells[2].point[4] == nameX + 20)
+-- a label in a column that can't sort ends where its cells do
+MOCK.check("unsortable label inset", tree.headers[3].label.point[2] == -6 - 10 and tree.headers[2].label.point[2] == -6)
+folded.Group = true
+tree:SetItems({ treeItems[1] })
+MOCK.check("folded arrow", tree.rows[1].fold.shown and #tree.rows[1].fold.coords == 8)
+-- a redraw reuses its rows: moving a row out of the indent puts it back
+tree:SetItems({ treeItems[4], treeItems[4], treeItems[4] })
+MOCK.check("indent undone", tree.rows[3].checks[1].point[4] == 6 and not tree.rows[1].fold.shown)

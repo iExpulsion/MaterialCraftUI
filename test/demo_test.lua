@@ -155,7 +155,7 @@ groups:ScrollTo(3)
 MOCK.check("group held on top", groups.rows[1].headerText.text == "Weapons" and groups.rows[1].stickyRule.shown)
 groups:ScrollTo(0)
 groups.rows[1].scripts.OnClick(groups.rows[1], "LeftButton")
-MOCK.check("group folds", groups.rows[1].headerText.text == "Weapons (Folded)" and groups.rows[2].headerText.text == "Armor")
+MOCK.check("group folds", groups.rows[1].headerText.text == "Weapons" and #groups.rows[1].fold.coords == 8 and groups.rows[2].headerText.text == "Armor")
 -- The List page lists the groups with colored headers, two-line rows and a sticky overlay.
 local listPage = parts.listPage
 MOCK.check("list page", listPage.rows[1].text.text == "Weapons" and listPage.rows[1].rule.shown

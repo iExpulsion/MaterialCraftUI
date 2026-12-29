@@ -430,11 +430,16 @@ items, in an `S.Well`, with sortable column headers, a thin scroll bar and the m
   for its state (nil leaves that row without one), `opts.onCheck(item, key)` hears a click (flip your data and call
   `Redraw`), and the column's `checkTooltip` shows when a box is hovered.
 - `opts.cell(item, key)` returns a cell's text and color. `opts.rowH` sets the row height (20), and `opts.icons`
-  with `opts.icon(item)` puts an icon in the first column.
+  with `opts.icon(item)` puts an icon in the first column that isn't a `check` one.
+- `opts.indent(item)` returns how far in a row's name starts, together with its icon and any checkbox before it, for
+  rows that belong under another. An item without an icon starts its name where the icon would be.
 - `opts.tooltip(tooltip, item)`, `opts.onClick(item, button, row)` (`row` is the clicked row, to open an
   `S.ContextMenu` beside), `opts.isSelected(item)`, `opts.onSort(key, desc)`, and `opts.header(item)` for group
   header rows. Header rows get no tooltip or click unless `opts.headerClicks` is set, for groups that collapse or
   act on all their rows.
+- `opts.headerStatus(item)` returns text for the right of a group header, such as a count. `opts.collapsed(item)`
+  puts an arrow before each group header's label, pointing right when it returns true; leave a collapsed group's rows
+  out of the items yourself.
 - `opts.plain`: a bare list, with no well frame and no column headers, for a list inside a menu or popup that
   already has a frame of its own.
 - `opts.onMove(from, to)`: rows can be dragged to reorder, through `S.Reorder` below. `from` and `to` are item
