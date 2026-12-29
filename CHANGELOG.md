@@ -8,6 +8,7 @@
 - **Checkboxes Before Names:** a table whose first column is a `check` one puts its icons in the column after it.
 - **Column Labels:** a column that can't be sorted no longer keeps room for the sort arrow, so a right-aligned label
   lines up with its cells.
+- **One-Line Cells:** table text too long for its column is cut with "..." instead of wrapping inside the row.
 
 ## 1.13.0
 

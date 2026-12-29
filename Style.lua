@@ -1550,6 +1550,7 @@ local function newRow(self, i)
 		local fs = S.Text(row, "small")
 		fs:SetJustifyH(col.justify or "LEFT")
 		fs:SetHeight(self.rowH)
+		fs:SetWordWrap(false)
 		row.cells[c] = fs
 	end
 	-- a group header row: one label across the row on the header color, with its fold arrow before it and its status

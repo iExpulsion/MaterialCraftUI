@@ -16,6 +16,18 @@ MOCK.check("hidden column gives its width away", c.hidden and a.width == 248 and
 t:SetColumnShown("c", true)
 MOCK.check("shown again", not c.hidden and a.width == 188 and b.barInset == nil and c.width == 60 and a.x == 0)
 
+-- Cells keep to one line: text too long for its column is cut rather than wrapped inside the row.
+local makeText, wraps = S.Text, {}
+S.Text = function(...)
+	local fs = makeText(...)
+	fs.SetWordWrap = function(self, on) wraps[self] = on end
+	return fs
+end
+local w = S.Table.New(UIParent, nil, 300, 200, { columns = { { key = "a", width = 100 }, { key = "b", width = 50 } },
+	cell = cell })
+S.Text = makeText
+MOCK.check("cells don't wrap", wraps[w.rows[1].cells[1]] == false and wraps[w.rows[1].cells[2]] == false)
+
 -- A column marked stretch takes the spare width instead of the first.
 local s = S.Table.New(UIParent, nil, 300, 200, { columns = {
 	{ key = "a", width = 100 }, { key = "b", width = 50, stretch = true }, { key = "c", width = 60 },
