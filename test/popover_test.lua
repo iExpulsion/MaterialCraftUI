@@ -46,6 +46,29 @@ other.scripts.OnClick(other)
 MOCK.check("another menu closes it", not pop.popover:IsShown())
 S.CloseMenus()
 
+-- A picker opened from inside keeps it open too, and picking in it isn't a click elsewhere.
+local pick = S.PickerButton(home, 100, function() return { items = { { value = 1, text = "One" } } } end)
+pick:Show()
+local menu = S.Popover(home, "More", 80, { up = true })
+menu:Take({ { pick } })
+menu.scripts.OnClick(menu)
+pick.scripts.OnClick(pick)
+local picker = _G.TestAddonPicker
+MOCK.check("picker inside keeps it open", picker:IsShown() and menu.popover:IsShown())
+MOCK.mouseOver = picker
+S.ClickedAway()
+MOCK.check("picker click keeps it open", picker:IsShown() and menu.popover:IsShown())
+MOCK.mouseOver = nil
+S.CloseMenus()
+-- With `up` it opens above its button.
+MOCK.check("opens upward", (menu.popover:GetPoint(1)) == "BOTTOMRIGHT")
+-- A button repainted while it's in there stays above the popover's own frame.
+local level
+menu.popover.GetFrameLevel = function() return 40 end
+pick.SetFrameLevel = function(_, to) level = to end
+pick:SetKind("selected")
+MOCK.check("repainted button stays on top", level == 42)
+
 -- Giving the controls back closes it.
 pop.scripts.OnClick(pop)
 pop:Give(home)

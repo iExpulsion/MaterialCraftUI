@@ -424,8 +424,8 @@ frames.
   `onClick` is ignored and the template's own click handler stays.
 - `S.Popover(parent, label, width, opts)`: a button that opens a small panel of controls, for ones a narrow window has
   no room to show. `:Take({ { control, label = text, own = bool } })` moves controls into it (each fills the width
-  unless `own` keeps its size), and `:Give(parent)` moves them back for you to place again. Dropdowns work inside it.
-  `opts`: `tooltip`, `menuWidth` (220).
+  unless `own` keeps its size), and `:Give(parent)` moves them back for you to place again. Dropdowns and pickers work
+  inside it. `opts`: `tooltip`, `menuWidth` (220), `up` (opens above the button, for one in a footer).
 - `S.AddArrow(button)`: adds a dropdown arrow and left-aligns the label, for buttons that open a list.
 - `S.Check(parent, size, onClick)`: a square checkbox with `SetChecked` and `SetEnabled`, `S.CHECK_H` (18) square
   unless `size` says otherwise. Set `tooltipText` for a tooltip.

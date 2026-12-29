@@ -817,7 +817,7 @@ function S.Button(parent, label, kind, width, onClick, tooltip, template)
 	-- its tinted border is drawn whole
 	function b:SetKind(newKind)
 		self.kind = newKind
-		self:SetFrameLevel(parent:GetFrameLevel() + (newKind == "selected" and 2 or 1))
+		self:SetFrameLevel(self:GetParent():GetFrameLevel() + (newKind == "selected" and 2 or 1))
 		paint(self)
 	end
 	function b:SetLabel(text)
@@ -1245,15 +1245,16 @@ end
 -- A button that opens a small panel of controls, for ones a narrow window has no room to show ("Filters", "More").
 -- :Take(rows) moves controls into it, top to bottom, rows being { { control, label = text, own = bool } }: a label
 -- goes on the left, and a control fills the width unless `own` keeps its size. :Give(parent) moves them back for the
--- caller to place and size again. Hidden controls take no room. It closes like a dropdown's menu, but a dropdown
--- inside it can open without closing it. opts: tooltip, menuWidth (default 220).
+-- caller to place and size again. Hidden controls take no room. It closes like a dropdown's menu, but a dropdown or
+-- picker inside it can open without closing it. opts: tooltip, menuWidth (default 220), up (opens above the button,
+-- for one in a footer).
 function S.Popover(parent, label, width, opts)
 	opts = opts or {}
 	local b = S.AddArrow(S.Button(parent, label, "secondary", width, nil, opts.tooltip))
 	local pop = CreateFrame("Frame", nil, b)
 	-- under the FULLSCREEN_DIALOG menus of the dropdowns in it
 	pop:SetFrameStrata("DIALOG")
-	pop:SetPoint("TOPRIGHT", b, "BOTTOMRIGHT", 0, -2)
+	if opts.up then pop:SetPoint("BOTTOMRIGHT", b, "TOPRIGHT", 0, 2) else pop:SetPoint("TOPRIGHT", b, "BOTTOMRIGHT", 0, -2) end
 	pop:SetWidth(opts.menuWidth or 220)
 	pop:SetClampedToScreen(true)
 	S.Frame(pop, "menu")
@@ -2743,7 +2744,7 @@ end
 function Picker.Open(anchor, spec)
 	if not picker then pickerCreate() end
 	local open = picker:IsShown() and picker.owner == anchor
-	S.CloseMenus()
+	S.CloseMenus(anchor)
 	if not open then
 		pickerSpec = spec
 		picker.owner = anchor
