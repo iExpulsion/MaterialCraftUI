@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.14.0
 
 - **Collapsible Table Groups:** `S.Table` group headers can show an arrow for whether the group is folded
   (`opts.collapsed(item)`) and text on their right, such as a count (`opts.headerStatus(item)`).
