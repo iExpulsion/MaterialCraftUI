@@ -10,6 +10,11 @@
   in a footer.
 - **Compact Title Bar Settings:** `controls.SetCompact(true)` puts Theme, Size and Snap to Pixels behind one Settings
   button.
+- **`S.Settings.WindowPanel(parent, opts)`:** a panel to set a window's anchor, position, size and scale by numbers,
+  with Snap to Pixels, Lock Window and Reset. `S.Settings.TitleBar(bar, anchor, window)` puts it behind a Window button
+  in place of Size and Snap to Pixels.
+- **Windows Kept by an Anchor:** `S.PlaceWindow(frame, spot)` takes a `{ anchor, x, y }`, and
+  `S.WindowSpot(frame, anchor)` gives the x and y of where a window is.
 - **Resizable Tables and Lists:** `S.Table` and `S.List` have `SetSize(width, height)`. A taller table shows more rows.
 
 ## 1.14.0

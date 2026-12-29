@@ -197,9 +197,17 @@ larger or smaller. `S.PixelScale(frame, false)` turns the snapping off.
   most sizes are exact and borders may blur slightly. Each window keeps the point it's anchored by where it is (one pinned by its top right corner grows to the left); popups and
   menus follow the scale of the button they open from.
 
-- `S.PlaceWindow(frame)`: puts a window at the default spot, centered across the screen with its top
+- `S.PlaceWindow(frame, spot)`: puts a window at the default spot, centered across the screen with its top
   `S.WINDOW_TOP` (128) units below the screen's top, so windows of different heights and different addons line up.
-  The offset is in UIParent's units, so it's the same with or without `S.PixelScale`.
+  With `spot = { anchor, x, y }` it goes there instead: the window's anchor point (`"BOTTOMRIGHT"`) that far from the
+  same point of the screen. Offsets are in UIParent's units, so they're the same with or without `S.PixelScale`.
+- `S.WindowSpot(frame, anchor)`: the x and y of where a window is now by that anchor, to save after a drag.
+- `S.Settings.WindowPanel(parent, opts)`: a panel to set a window by numbers: anchor, position, width, height and
+  scale, with Snap to Pixels, Lock Window and Reset. The numbers follow a drag. The addon keeps the saved values:
+  `opts` has `frame`, `spot()`, `setSpot(spot)`, `size()`, `setSize(width, height)`, `limits()` (the least width and
+  height, then the most), `locked()`, `setLocked(on)`, `reset()` and optionally `sizeLabel()`, and each setter places
+  the window again. `S.Settings.TitleBar(bar, anchor, opts)` shows it from a Window button beside Theme; without
+  `opts` the title bar has Size and Snap to Pixels instead.
 - `S.SnapPosition(frame)`: moves a frame's top left corner onto a whole pixel. Run it after placing a window and
   after it's dragged.
 - `S.PixelSize(region)`: one screen pixel in a region's units.
